@@ -213,6 +213,22 @@ h1{line-height:1.06}h2{line-height:1.1}
 .badge h3{font-size:19px}
 .badge .issuer{margin-top:8px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#21D138}
 @media(max-width:620px){.applogo{height:132px}.applogo img{height:104px}.applogo .tile{width:78px;height:78px}.applogo .word b{font-size:21px}}
+
+/* CV lengkap */
+.cvgroup{border:1px solid var(--line);border-radius:4px;margin:0 0 12px;background:var(--panel)}
+.cvgroup summary{cursor:pointer;padding:16px 20px;font-family:Jost,sans-serif;font-size:19px;letter-spacing:.03em;list-style:none}
+.cvgroup summary::-webkit-details-marker{display:none}
+.cvgroup summary:after{content:"+";float:right;color:#21D138}
+.cvgroup[open] summary:after{content:"–"}
+.cvlist{padding:0 20px 14px}
+.cvrow{display:flex;justify-content:space-between;gap:18px;align-items:baseline;padding:11px 2px;border-top:1px solid var(--line)}
+.cvrow b{font-family:Jost,sans-serif;font-weight:400;font-size:16.5px;letter-spacing:.02em}
+.cvrow b a{text-decoration:none}.cvrow b a:hover{color:#21D138}
+.cvrow small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.cvrow>span{color:var(--muted);font-size:12px;text-align:right;font-family:"JetBrains Mono",monospace;white-space:nowrap}
+.cvsearch{width:100%;padding:14px 16px;margin:0 0 18px;background:var(--panel);border:1px solid var(--line);border-radius:4px;color:var(--text);font:inherit}
+.cvsearch:focus{outline:2px solid #21D138;outline-offset:2px}
+@media(max-width:620px){.cvrow{flex-direction:column;gap:4px}.cvrow>span{text-align:left;white-space:normal}}
 </style>
 </head>
 <body>
@@ -227,7 +243,7 @@ h1{line-height:1.06}h2{line-height:1.1}
       <span>PutraTalks<small>Dea Saka Kurnia Putra</small></span>
     </a>
     <nav class="navlinks" aria-label="Navigasi utama">
-      <a href="#karya">Karya Live</a><a href="#sertifikasi">Sertifikasi</a><a href="#media">Media &amp; Speakership</a><a href="#youtube">YouTube</a><a href="#github">GitHub</a><a href="#tentang">Tentang</a>
+      <a href="#karya">Karya Live</a><a href="#sertifikasi">Sertifikasi</a><a href="#media">Media &amp; Speakership</a><a href="#youtube">YouTube</a><a href="#github">GitHub</a><a href="#speakership-lengkap">Speakership Lengkap</a><a href="#profil">Profil &amp; CV</a><a href="#tentang">Tentang</a>
     </nav>
   </div>
 </header>
@@ -249,6 +265,7 @@ h1{line-height:1.06}h2{line-height:1.1}
       <div class="cta">
         <a class="btn primary" href="#karya">Jelajahi karya live ↓</a>
         <a class="btn" href="https://github.com/DSKPutra" target="_blank" rel="noopener">GitHub @DSKPutra ↗</a>
+        <a class="btn primary" href="https://wa.me/628566700000" target="_blank" rel="noopener" aria-label="Connect via WhatsApp">Connect ↗</a>
       </div>
       <div class="stats" aria-label="Statistik portofolio">
         <div class="stat"><strong>24</strong><span>project di Vercel</span></div>
@@ -349,7 +366,7 @@ h1{line-height:1.06}h2{line-height:1.1}
     <div class="wrap">
       <div class="sectionhead"><div>
         <h2>Pemberitaan, Social &amp; <span class="grad">Speakership</span></h2>
-        <p class="sub">23 pemberitaan dan profil, 12 penyebutan social media, dan 22 panggung speakership dengan tautannya. Speaker at 120++ international events on cybersecurity &amp; Web3.</p>
+        <p class="sub">23 pemberitaan dan profil, 12 penyebutan social media, dan 22 panggung speakership pilihan dengan tautannya — daftar lengkap 107 speakership ada di bagian Speakership Lengkap. Speaker at 120++ international events on cybersecurity &amp; Web3.</p>
       </div></div>
       <div class="tabs" role="group" aria-label="Kelompok pemberitaan">
         <button class="filter" type="button" data-ltab="berita" aria-pressed="true">Pemberitaan · 23</button>
@@ -422,6 +439,129 @@ h1{line-height:1.06}h2{line-height:1.1}
     </div>
   </section>
 
+  <section id="speakership-lengkap">
+    <div class="wrap">
+      <div class="sectionhead"><div>
+        <h2>Speakership <span class="grad">Lengkap</span></h2>
+        <p class="sub">107 speakership tercatat detail: 96 unik dari CV (2023–2026; 42 internasional, 53 nasional, 1 universitas) ditambah 11 panggung bertautan di luar CV, tanpa duplikat. Di luar daftar tercatat ini, total panggung keseluruhan 120++ international events on cybersecurity &amp; Web3.</p>
+      </div></div>
+      <input class="cvsearch" type="search" placeholder="Cari speakership: judul, penyelenggara, tema, tahun…" aria-label="Cari speakership" data-cvfilter="speakership-lengkap">
+      <details class="cvgroup" open><summary>2026 · 15 speakership</summary><div class="cvlist"><div class="cvrow" data-search="the uncomfortable truth about money muslim grow up financial national 2026"><div><b>The Uncomfortable Truth About Money</b><small>Muslim Grow Up</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="navigating cyber compliance in 2026: new laws, new risks (iso 27001, uu pdp, gdpr) mitrais cybersecurity data privacy international 2026"><div><b>Navigating Cyber Compliance in 2026: New Laws, New Risks (ISO 27001, UU PDP, GDPR)</b><small>Mitrais</small></div><span>Cybersecurity Data Privacy · International</span></div>
+<div class="cvrow" data-search="cyber resilience workshop 2026: powering secure digital transformation pt sinergi informatika semen indonesia (sisi) cybersecurity national 2026"><div><b>Cyber Resilience Workshop 2026: Powering Secure Digital Transformation</b><small>PT Sinergi Informatika Semen Indonesia (SISI)</small></div><span>Cybersecurity · National</span></div>
+<div class="cvrow" data-search="sovereign, secure, and scalable: building cloud infrastructure for indonesia’s digital economy indonesia cloud and data center convention 2026 cybersecurity international 2026"><div><b>Sovereign, Secure, and Scalable: Building Cloud Infrastructure for Indonesia’s Digital Economy</b><small>Indonesia Cloud and Data Center Convention 2026</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="people, culture, and trust: the next layer of cyber defense dti-cx cyber 2026 cybersecurity international 2026"><div><b>People, Culture, and Trust: The Next Layer of Cyber Defense</b><small>DTI-CX CYBER 2026</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="privacy law masterclass taalenta.id data privacy national 2026"><div><b>Privacy Law Masterclass</b><small>Taalenta.id</small></div><span>Data Privacy · National</span></div>
+<div class="cvrow" data-search="mengupas isu ekonomi syariah di bulan penuh berkah fossei nasional financial national 2026"><div><b>Mengupas Isu Ekonomi Syariah di Bulan Penuh Berkah</b><small>FoSSEI Nasional</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="short course peningkatan kapasitas keamanan siber sektor industri: ai automation in real-time defense for achieving next-level cyber maturity national cyber and crypto agency of indonesia cybersecurity national 2026"><div><b>Short Course Peningkatan Kapasitas Keamanan Siber Sektor Industri: AI Automation in Real-time Defense for Achieving Next-level Cyber Maturity</b><small>National Cyber and Crypto Agency of Indonesia</small></div><span>Cybersecurity · National</span></div>
+<div class="cvrow" data-search="why this is the best time to go all in on solana in apac solana foundation &amp; one piece labs financial international 2026"><div><b>Why This Is the Best Time to Go All In On Solana In APAC</b><small>Solana Foundation &amp; One Piece Labs</small></div><span>Financial · International</span></div>
+<div class="cvrow" data-search="strengthening indonesia&#x27;s cyber resilience: strategic policy, industry coordination, &amp; infrastructure protection in the ai era nexus by teh group cybersecurity, artificial intelligence international 2026"><div><b>Strengthening Indonesia&#x27;s Cyber Resilience: Strategic Policy, Industry Coordination, &amp; Infrastructure Protection in the AI Era</b><small>NEXUS by TEH Group</small></div><span>Cybersecurity, Artificial Intelligence · International</span></div>
+<div class="cvrow" data-search="hilirisasi riset dorongan teknologi prototype rantai pasok blockchain untuk agroindustri focus group discussion universitas gunadarma &amp; institut pertanian bogor blockchain national 2026"><div><b>Hilirisasi Riset Dorongan Teknologi Prototype Rantai Pasok Blockchain untuk Agroindustri</b><small>Focus Group Discussion Universitas Gunadarma &amp; Institut Pertanian Bogor</small></div><span>Blockchain · National</span></div>
+<div class="cvrow" data-search="finsecurt indonesia 2026 — bfsi cybersecurity summit finsecurt cybersecurity international 2026"><div><b><a href="https://www.finsecurt.com/" target="_blank" rel="noopener">FinSecurT Indonesia 2026 — BFSI Cybersecurity Summit ↗</a></b><small>FinSecurT</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="asocio digital &amp; ai summit 2026 asocio / aptiknas cybersecurity, artificial intelligence international 2026"><div><b><a href="https://asocio.aptiknas.org/" target="_blank" rel="noopener">ASOCIO Digital &amp; AI Summit 2026 ↗</a></b><small>ASOCIO / APTIKNAS</small></div><span>Cybersecurity, Artificial Intelligence · International</span></div>
+<div class="cvrow" data-search="cyber resilience &amp; defense conference &amp; expo 2026 — moderator digital transformation indonesia cybersecurity international 2026"><div><b><a href="http://digitaltransformation.co.id/wp-content/uploads/2026/06/Conference-Agenda-Cyber-Resilience-Defense-Conference-Expo-2026.pdf" target="_blank" rel="noopener">Cyber Resilience &amp; Defense Conference &amp; Expo 2026 — Moderator ↗</a></b><small>Digital Transformation Indonesia</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="international seminar hima manajemen umb universitas mercu buana financial international 2026"><div><b><a href="https://beritainspiratif.com/read/71001" target="_blank" rel="noopener">International Seminar HIMA Manajemen UMB ↗</a></b><small>Universitas Mercu Buana</small></div><span>Financial · International</span></div>
+</div></details>
+<details class="cvgroup"><summary>2025 · 38 speakership</summary><div class="cvlist"><div class="cvrow" data-search="cybersecurity untuk melindungi bisnis anda gramedia academy cybersecurity national 2025"><div><b>Cybersecurity untuk Melindungi Bisnis Anda</b><small>Gramedia Academy</small></div><span>Cybersecurity · National</span></div>
+<div class="cvrow" data-search="securing global market access for indonesian commodities with a blockchain-based digital product passport bali blockchain summit 2025 financial international 2025"><div><b>Securing Global Market Access for Indonesian Commodities with a Blockchain-Based Digital Product Passport</b><small>Bali Blockchain Summit 2025</small></div><span>Financial · International</span></div>
+<div class="cvrow" data-search="sejarah uang &amp; blockchain crypto sharia financial national 2025"><div><b>Sejarah Uang &amp; Blockchain</b><small>Crypto Sharia</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="protecting critical infrastructure from cyber threats national cybersecurity connect (ncc) cybersecurity international 2025"><div><b>Protecting Critical Infrastructure From Cyber Threats</b><small>National Cybersecurity Connect (NCC)</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="private key, public risk revolusiber episode #8 blockchain, cybersecurity national 2025"><div><b>Private Key, Public Risk</b><small>Revolusiber Episode #8</small></div><span>Blockchain, Cybersecurity · National</span></div>
+<div class="cvrow" data-search="cyber resilience: strategies to protect and thrive in a digital world tech data thought leaders’ dialogue: driving resilience through cybersecurity innovation cybersecurity international 2025"><div><b>Cyber Resilience: Strategies to Protect and Thrive in a Digital World</b><small>Tech Data Thought Leaders’ Dialogue: Driving Resilience Through Cybersecurity Innovation</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="protecting the connected factory from cyber threats 7th edition indonesia 4.0 smart nation 2025: building stronger, moving faster toward sustainability cybersecurity international 2025"><div><b>Protecting the Connected Factory from Cyber Threats</b><small>7th Edition Indonesia 4.0 Smart Nation 2025: Building Stronger, Moving Faster Toward Sustainability</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="the intelligent investor muslim grow up financial national 2025"><div><b>The Intelligent Investor</b><small>Muslim Grow Up</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="a study of smart sharia investment strategies according to contemporary ulama and preachers pembinaan mental kantor pelayanan kekayaan negara dan lelang (kpknl) pangkalan bun financial national 2025"><div><b>A Study of Smart Sharia Investment Strategies According to Contemporary Ulama and Preachers</b><small>Pembinaan Mental Kantor Pelayanan Kekayaan Negara dan Lelang (KPKNL) Pangkalan Bun</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="the implementation of ai in cybersecurity and cybersecurity in ai exploring advancements in ai and data science: a panel discussion on applications in higher education and industry cybersecurity, artificial intelligence national 2025"><div><b>The Implementation of AI in Cybersecurity and Cybersecurity in AI</b><small>Exploring Advancements in AI and Data Science: A Panel Discussion on Applications in Higher Education and Industry</small></div><span>Cybersecurity, Artificial Intelligence · National</span></div>
+<div class="cvrow" data-search="unveiling the three-headed titans of cybercrime maas, saas, raas itsec asia summit cybersecurity international 2025"><div><b>Unveiling the Three-Headed Titans of Cybercrime MaaS, SaaS, RaaS</b><small>ITSec Asia Summit</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="rich dad poor dad muslim grow up financial national 2025"><div><b>Rich Dad Poor Dad</b><small>Muslim Grow Up</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="how can crypto be sharia-compliant? halal kulture market 2025 financial national 2025"><div><b>How Can Crypto Be Sharia-compliant?</b><small>Halal Kulture Market 2025</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="sharia crypto asset investment fundamentals seminar ekonomi dan keuangan syariah mes dk jakarta x pegadaian financial national 2025"><div><b>Sharia Crypto Asset Investment Fundamentals</b><small>Seminar Ekonomi dan Keuangan Syariah MES DK Jakarta x Pegadaian</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="crypto asset as the muslim future asset seminar ekonomi dan keuangan syariah mes dk jakarta x pegadaian financial national 2025"><div><b>Crypto Asset as the Muslim Future Asset</b><small>Seminar Ekonomi dan Keuangan Syariah MES DK Jakarta x Pegadaian</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="manufacturing mayhem: how a single breach can halt your entire production itsec asia cybersecurity resilience roadshow #5 bandung cybersecurity international 2025"><div><b>Manufacturing Mayhem: How a Single Breach Can Halt Your Entire Production</b><small>ITSec Asia Cybersecurity Resilience Roadshow #5 Bandung</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="insurance in the age of ai: transforming risk assessment and claims processing digital transformation indonesia conference and expo (dti-cx) 2025 cybersecurity, artificial intelligence, blockchain international 2025"><div><b>Insurance in the Age of AI: Transforming Risk Assessment and Claims Processing</b><small>Digital Transformation Indonesia Conference and Expo (DTI-CX) 2025</small></div><span>Cybersecurity, Artificial Intelligence, Blockchain · International</span></div>
+<div class="cvrow" data-search="unveiling the three-headed titans of cybercrime maas, saas, raas cybersecasia x cybersecid 2025: securing the horizon resilience in a connected world cybersecurity international 2025"><div><b>Unveiling the Three-Headed Titans of Cybercrime MaaS, SaaS, RaaS</b><small>CyberSecAsia x CyberSecID 2025: Securing the Horizon Resilience in a Connected World</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="unveil the secret of ot cyber attacks itsec asia cybersecurity resilience roadshow #4 surabaya cybersecurity international 2025"><div><b>Unveil the Secret of OT Cyber Attacks</b><small>ITSec Asia Cybersecurity Resilience Roadshow #4 Surabaya</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="the ceo nightmare &amp; blindspot a silent crime scene series abdi data privacy cybersecurity national 2025"><div><b>The CEO Nightmare &amp; Blindspot A Silent Crime Scene Series</b><small>ABDI Data Privacy</small></div><span>Cybersecurity · National</span></div>
+<div class="cvrow" data-search="blockchain-powered compliance: an era of transparency and accountability comfori governance, risk, and compliance (grc) conference 2025 cybersecurity national 2025"><div><b>Blockchain-powered Compliance: An Era of Transparency and Accountability</b><small>Comfori Governance, Risk, and Compliance (GRC) Conference 2025</small></div><span>Cybersecurity · National</span></div>
+<div class="cvrow" data-search="deep dive into the most profitable &quot;dark&quot; business in the world itsec asia cybersecurity resilience roadshow #3 bali cybersecurity international 2025"><div><b>Deep Dive into the Most Profitable &quot;Dark&quot; Business in the World</b><small>ITSec Asia Cybersecurity Resilience Roadshow #3 Bali</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="getting to know crypto, blockchain, and web3 from scratch crypto sharia webinar launch financial national 2025"><div><b>Getting to Know Crypto, Blockchain, and Web3 from Scratch</b><small>Crypto Sharia Webinar Launch</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="building an economy in the midst of crisis through sharia crypto fasset monthly offline seminar financial national 2025"><div><b>Building an Economy in the Midst of Crisis Through Sharia Crypto</b><small>Fasset Monthly Offline Seminar</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="manufacturing mayhem: how a single breach can halt your entire production itsec asia cybersecurity resilience roadshow #2 yogyakarta financial national 2025"><div><b>Manufacturing Mayhem: How a Single Breach Can Halt Your Entire Production</b><small>ITSec Asia Cybersecurity Resilience Roadshow #2 Yogyakarta</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="crypto asset investment fundamentals for muslim bybit menyapa bogor cybersecurity international 2025"><div><b>Crypto Asset Investment Fundamentals for Muslim</b><small>Bybit Menyapa Bogor</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="manufacturing mayhem: how a single breach can halt your entire production itsec asia cybersecurity resilience roadshow #1 batam financial international 2025"><div><b>Manufacturing Mayhem: How a Single Breach Can Halt Your Entire Production</b><small>ITSec Asia Cybersecurity Resilience Roadshow #1 Batam</small></div><span>Financial · International</span></div>
+<div class="cvrow" data-search="web3 security for dummies: stay safe, stay smart: your crash course in web3 security revolusiber episode #5 cybersecurity, blockchain national 2025"><div><b>Web3 Security for Dummies: Stay Safe, Stay Smart: Your Crash Course in Web3 Security</b><small>Revolusiber Episode #5</small></div><span>Cybersecurity, Blockchain · National</span></div>
+<div class="cvrow" data-search="crypto asset investment 101 for muslim buka bersama komunitas kripto (kk) kommunitas.net jambi cybersecurity, financial, blockchain national 2025"><div><b>Crypto Asset Investment 101 for Muslim</b><small>Buka Bersama Komunitas Kripto (KK) Kommunitas.net Jambi</small></div><span>Cybersecurity, Financial, Blockchain · National</span></div>
+<div class="cvrow" data-search="the ninja path to a career as a cyber expert ngabuburit #1 bithub bangka techno hub financial national 2025"><div><b>The Ninja Path to a Career as a Cyber Expert</b><small>NgabuburIT #1 BitHub Bangka Techno Hub</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="millionaire potential growing $100 to $1m with crypto asset investment wexxinar #10 cybersecurity national 2025"><div><b>Millionaire Potential Growing $100 to $1M with Crypto Asset Investment</b><small>WeXXinar #10</small></div><span>Cybersecurity · National</span></div>
+<div class="cvrow" data-search="crypto: financial innovation or risky speculation? how do islam and regulations address it? fossei (forum silaturahim studi ekonomi islam) financial international 2025"><div><b>Crypto: Financial Innovation or Risky Speculation? How Do Islam and Regulations Address It?</b><small>FoSSEI (Forum Silaturahim Studi Ekonomi Islam)</small></div><span>Financial · International</span></div>
+<div class="cvrow" data-search="building a career in the web3 industry and fundamental analysis of crypto assets lampung crypto talks #2 financial national 2025"><div><b>Building a Career in the Web3 Industry and Fundamental Analysis of Crypto Assets</b><small>Lampung Crypto Talks #2</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="implementation of token-based sharia crowdfunding investment: investor and issuer perspectives mabrook financial national 2025"><div><b>Implementation of Token-Based Sharia Crowdfunding Investment: Investor and Issuer Perspectives</b><small>Mabrook</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="increasing awareness and skills through cyber security in the digital age technology expo conference (techxcon) 2025 financial international 2025"><div><b>Increasing Awareness and Skills Through Cyber Security in the Digital Age</b><small>Technology Expo Conference (TechXCon) 2025</small></div><span>Financial · International</span></div>
+<div class="cvrow" data-search="mentoring beasiswa bakti asa ui bakti asa ui education national 2025"><div><b><a href="https://www.instagram.com/p/DRUYw4oD5Nk/" target="_blank" rel="noopener">Mentoring Beasiswa Bakti Asa UI ↗</a></b><small>Bakti Asa UI</small></div><span>Education · National</span></div>
+<div class="cvrow" data-search="nushafest 2025 — crypto world from sharia nushafest financial national 2025"><div><b><a href="https://www.instagram.com/p/DO7oF2TEzR3/" target="_blank" rel="noopener">Nushafest 2025 — Crypto World from Sharia ↗</a></b><small>Nushafest</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="cybersecurity connect 2025 — kadin waspadai ancaman malware kadin indonesia cybersecurity national 2025"><div><b><a href="https://halopadang.id/34689/kadin-waspadai-ancaman-malware-jadi-bisnis-baru-mirip-franchise/" target="_blank" rel="noopener">Cybersecurity Connect 2025 — Kadin Waspadai Ancaman Malware ↗</a></b><small>Kadin Indonesia</small></div><span>Cybersecurity · National</span></div>
+</div></details>
+<details class="cvgroup"><summary>2024 · 39 speakership</summary><div class="cvlist"><div class="cvrow" data-search="technology innovation and digital security in the era of industrial transformation talkshow expertise industri “after class summit 2024” cybersecurity international 2024"><div><b>Technology Innovation and Digital Security in the Era of Industrial Transformation</b><small>Talkshow Expertise Industri “After Class Summit 2024”</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="deep dive into the most profitable &quot;dark&quot; business in the world itsec asia cybersecurity resilience roadshow #1 batam cybersecurity international 2024"><div><b>Deep Dive into the Most Profitable &quot;Dark&quot; Business in the World</b><small>ITSec Asia Cybersecurity Resilience Roadshow #1 Batam</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="csirt as the game-changer: unlocking efficient cybersecurity incident response aptiknas: prepare your early warning system in cybersecurity cybersecurity international 2024"><div><b>CSIRT as the Game-Changer: Unlocking Efficient Cybersecurity Incident Response</b><small>APTIKNAS: Prepare Your Early Warning System in Cybersecurity</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="can you pay for your coffee with crypto? green universe development cybersecurity international 2024"><div><b>Can You Pay for Your Coffee with Crypto?</b><small>Green Universe Development</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="blockchain-based application design bootcamp: workshop and practical application development projects fakultas ilmu komputer universitas sriwijaya blockchain university 2024"><div><b>Blockchain-Based Application Design Bootcamp: Workshop and Practical Application Development Projects</b><small>Fakultas Ilmu Komputer Universitas Sriwijaya</small></div><span>Blockchain · University</span></div>
+<div class="cvrow" data-search="regulating the future: indonesia’s path to a balanced crypto and web3 framework fakultas ilmu komputer universitas sriwijaya financial, blockchain international 2024"><div><b>Regulating the Future: Indonesia’s Path to a Balanced Crypto and Web3 Framework</b><small>Fakultas Ilmu Komputer Universitas Sriwijaya</small></div><span>Financial, Blockchain · International</span></div>
+<div class="cvrow" data-search="adaptation of blockchain technology in the fintech and legaltech industries in indonesia talkshow dan seminar nasional universitas negeri sebelas maret (uns) financial, blockchain national 2024"><div><b>Adaptation of Blockchain Technology in the FinTech and LegalTech Industries in Indonesia</b><small>Talkshow dan Seminar Nasional Universitas Negeri Sebelas Maret (UNS)</small></div><span>Financial, Blockchain · National</span></div>
+<div class="cvrow" data-search="blockchain and crypto: are they halal? explore their potential from a sharia perspective formulab batch 2 financial, blockchain national 2024"><div><b>Blockchain and Crypto: Are They Halal? Explore Their Potential from a Sharia Perspective</b><small>Formulab Batch 2</small></div><span>Financial, Blockchain · National</span></div>
+<div class="cvrow" data-search="crypto asset investment fundamentals for muslim samandana founders talk financial, blockchain international 2024"><div><b>Crypto Asset Investment Fundamentals for Muslim</b><small>Samandana Founders Talk</small></div><span>Financial, Blockchain · International</span></div>
+<div class="cvrow" data-search="get jariyah rewards for the hereafter and financial freedom, why not? think quran x halaqah muslim financial international 2024"><div><b>Get Jariyah Rewards for the Hereafter and Financial Freedom, Why Not?</b><small>Think Quran x Halaqah Muslim</small></div><span>Financial · International</span></div>
+<div class="cvrow" data-search="digital transformation in the development of the sharia economy: blockchain challenges and opportunities for sharia crypto assets in the 5.0 era webinar ekonomi syariah universitas islam negeri sunan ampel (uinsa) surabaya x universitas kh. abdul chalim (uac) mojokerto financial national 2024"><div><b>Digital Transformation in the Development of the Sharia Economy: Blockchain Challenges and Opportunities for Sharia Crypto Assets in the 5.0 Era</b><small>Webinar Ekonomi Syariah Universitas Islam Negeri Sunan Ampel (UINSA) Surabaya x Universitas KH. Abdul Chalim (UAC) Mojokerto</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="perspective on a &#x27;good&#x27; nft project cryptokhat x crystalkhat financial international 2024"><div><b>Perspective on a &#x27;Good&#x27; NFT Project</b><small>CryptoKhat x CrystalKhat</small></div><span>Financial · International</span></div>
+<div class="cvrow" data-search="dealing with ransomware threats: response and recovery techniques xyberxecurity wexxinar cybersecurity national 2024"><div><b>Dealing with Ransomware Threats: Response and Recovery Techniques</b><small>XyberXecurity WeXXinar</small></div><span>Cybersecurity · National</span></div>
+<div class="cvrow" data-search="charting new horizons blockchain transformations in ensuring sharia compliance in indonesia’s financial landscape bank of indonesia’s focus group discussion (fgd): the role of the government and islamic financial institutions in creating a safe and trusted digital financial ecosystem financial national 2024"><div><b>Charting New Horizons Blockchain Transformations in Ensuring Sharia Compliance in Indonesia’s Financial Landscape</b><small>Bank of Indonesia’s Focus Group Discussion (FGD): The Role of the Government and Islamic Financial Institutions in Creating a Safe and Trusted Digital Financial Ecosystem</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="web3 for good: islamic fintech netversity financial international 2024"><div><b>Web3 for Good: Islamic Fintech</b><small>NetVersity</small></div><span>Financial · International</span></div>
+<div class="cvrow" data-search="learn crypto asset investment for muslim professionals kelasmuslim.net x #muslimprofesional financial international 2024"><div><b>Learn Crypto Asset Investment for Muslim Professionals</b><small>KelasMuslim.Net x #MuslimProfesional</small></div><span>Financial · International</span></div>
+<div class="cvrow" data-search="crypto assets: is it really allowed? aswaaquna financial national 2024"><div><b>Crypto Assets: Is It Really Allowed?</b><small>Aswaaquna</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="integration of ai, ml, and cybersecurity in the era of digital transformation cybersecasia x cybersecid 2024 conference cybersecurity international 2024"><div><b>Integration of AI, ML, and Cybersecurity in the Era of Digital Transformation</b><small>CyberSecAsia x CyberSecID 2024 Conference</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="blockchain fundamentals: improve your readiness for the digital revolution taalenta batch 2 blockchain national 2024"><div><b>Blockchain Fundamentals: Improve Your Readiness for the Digital Revolution</b><small>Taalenta Batch 2</small></div><span>Blockchain · National</span></div>
+<div class="cvrow" data-search="blockchain fundamentals naga exchange blockchain national 2024"><div><b>Blockchain Fundamentals</b><small>Naga Exchange</small></div><span>Blockchain · National</span></div>
+<div class="cvrow" data-search="altseason is coming kriptalks #1 by gudang kripto financial national 2024"><div><b>Altseason is Coming</b><small>Kriptalks #1 by Gudang Kripto</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="get to know more about the crypto industry and how it views the sharia perspective grand study stei sebi x universitas yarsi financial national 2024"><div><b>Get to Know More About the Crypto Industry and How it Views the Sharia Perspective</b><small>Grand Study STEI SEBI x Universitas Yarsi</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="navigating the ai trading bots phenomenon: the intersection of islamic ethics and digital technology universitas brawijaya financial national 2024"><div><b>Navigating the AI Trading Bots Phenomenon: The Intersection of Islamic Ethics and Digital Technology</b><small>Universitas Brawijaya</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="ciso-level discussion: forecasting apac cybersecurity major threats and trends cybersecurity and threat intelligence summit and awards 2024 cybersecurity international 2024"><div><b>CISO-Level Discussion: Forecasting APAC Cybersecurity major threats and trends</b><small>Cybersecurity and Threat Intelligence Summit and Awards 2024</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="understanding blockchain: exploring sharia-compliant blockchain solutions fasset blockchain national 2024"><div><b>Understanding Blockchain: Exploring Sharia-compliant Blockchain Solutions</b><small>Fasset</small></div><span>Blockchain · National</span></div>
+<div class="cvrow" data-search="building trust in the digital age: policy considerations for blockchain and ai governance cee-tp (ai4d) blockchain, artificial intelligence international 2024"><div><b>Building Trust in the Digital Age: Policy Considerations for Blockchain and AI Governance</b><small>CEE-TP (AI4D)</small></div><span>Blockchain, Artificial Intelligence · International</span></div>
+<div class="cvrow" data-search="maximize blockchain potential and what is sharia compliance gudang kripto financial national 2024"><div><b>Maximize Blockchain Potential and What is Sharia Compliance</b><small>Gudang Kripto</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="blockchain fundamentals taalenta.id blockchain national 2024"><div><b>Blockchain Fundamentals</b><small>Taalenta.id</small></div><span>Blockchain · National</span></div>
+<div class="cvrow" data-search="blockchain architecture taalenta.id blockchain national 2024"><div><b>Blockchain Architecture</b><small>Taalenta.id</small></div><span>Blockchain · National</span></div>
+<div class="cvrow" data-search="popular blockchain platforms taalenta.id blockchain national 2024"><div><b>Popular Blockchain Platforms</b><small>Taalenta.id</small></div><span>Blockchain · National</span></div>
+<div class="cvrow" data-search="blockchain and web3 security taalenta.id blockchain national 2024"><div><b>Blockchain and Web3 Security</b><small>Taalenta.id</small></div><span>Blockchain · National</span></div>
+<div class="cvrow" data-search="crypto investment fundamentals taalenta.id blockchain national 2024"><div><b>Crypto Investment Fundamentals</b><small>Taalenta.id</small></div><span>Blockchain · National</span></div>
+<div class="cvrow" data-search="digital literacy training for the digital hub network deutsche gesellschaft fur internationale zusammenarbeit (giz) gmbh dan kementerian pp/bappenas blockchain international 2024"><div><b>Digital Literacy Training for the Digital Hub Network</b><small>Deutsche Gesellschaft fur Internationale Zusammenarbeit (GIZ) GmbH dan Kementerian PP/Bappenas</small></div><span>Blockchain · International</span></div>
+<div class="cvrow" data-search="unveiling the security potential of blockchain and cryptography jadi hacker blockchain national 2024"><div><b>Unveiling the Security Potential of Blockchain and Cryptography</b><small>Jadi Hacker</small></div><span>Blockchain · National</span></div>
+<div class="cvrow" data-search="unlocking the future of real estate with real estate tokenization wakaru academy blockchain international 2024"><div><b>Unlocking the Future of Real Estate with Real Estate Tokenization</b><small>Wakaru Academy</small></div><span>Blockchain · International</span></div>
+<div class="cvrow" data-search="peluang karir di industri web3 crypto goes to campus by edukasi 4.0 blockchain national 2024"><div><b>Peluang Karir di Industri Web3</b><small>Crypto Goes to Campus by Edukasi 4.0</small></div><span>Blockchain · National</span></div>
+<div class="cvrow" data-search="customer-centric commerce: building loyalty and relationships asia retail and ecommerce innovation summit indonesia 2024 financial international 2024"><div><b>Customer-centric Commerce: Building Loyalty and Relationships</b><small>Asia Retail and eCommerce Innovation Summit Indonesia 2024</small></div><span>Financial · International</span></div>
+<div class="cvrow" data-search="market and investment outlook 2024 seeds finance financial national 2024"><div><b>Market and Investment Outlook 2024</b><small>Seeds Finance</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="titanium meetup jakarta idnft × cryptokhat blockchain national 2024"><div><b><a href="https://id.beincrypto.com/idnft-cryptokhat-hadirkan-event-titanium-meetup-di-indonesia/" target="_blank" rel="noopener">Titanium Meetup Jakarta ↗</a></b><small>IDNFT × Cryptokhat</small></div><span>Blockchain · National</span></div>
+</div></details>
+<details class="cvgroup"><summary>2023 · 14 speakership</summary><div class="cvlist"><div class="cvrow" data-search="decentralized cloud storage: a new paradigm for cloud security global data center and cloud summit 2023 blockchain, cybersecurity international 2023"><div><b>Decentralized Cloud Storage: A New Paradigm for Cloud Security</b><small>Global Data Center and Cloud Summit 2023</small></div><span>Blockchain, Cybersecurity · International</span></div>
+<div class="cvrow" data-search="cloud-native security: protecting applications and data in dynamic environments global data center and cloud summit 2023 cybersecurity international 2023"><div><b>Cloud-native Security: Protecting Applications and Data in Dynamic Environments</b><small>Global Data Center and Cloud Summit 2023</small></div><span>Cybersecurity · International</span></div>
+<div class="cvrow" data-search="evolution of securities crowdfunding with the potential of blockchain system tazkia institute financial national 2023"><div><b>Evolution of Securities Crowdfunding with the Potential of Blockchain System</b><small>Tazkia Institute</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="innovation and the future of the halal economy: navigating the path forward halal expo indonesia (hei) 2023 financial international 2023"><div><b>Innovation and the Future of the Halal Economy: Navigating the Path Forward</b><small>Halal Expo Indonesia (HEI) 2023</small></div><span>Financial · International</span></div>
+<div class="cvrow" data-search="crypto rugpull 101 bittime financial national 2023"><div><b>Crypto Rugpull 101</b><small>Bittime</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="ai x crypto lbank financial international 2023"><div><b>AI x Crypto</b><small>LBank</small></div><span>Financial · International</span></div>
+<div class="cvrow" data-search="fintech at heart of it all: major trends &amp; evolutions to watch fintech revolution summit (frs) 2023 financial international 2023"><div><b>Fintech at Heart of it All: Major Trends &amp; Evolutions to Watch</b><small>Fintech Revolution Summit (FRS) 2023</small></div><span>Financial · International</span></div>
+<div class="cvrow" data-search="the intersection of privacy and cybersecurity: how do privacy concerns impact cybersecurity in web 2 and web 3 instances and what are the key challenges in protecting user privacy while also ensuring robust cybersecurity? fintech festival thailand financial international 2023"><div><b>The Intersection of Privacy and Cybersecurity: How do privacy concerns impact cybersecurity in Web 2 and Web 3 instances and what are the key challenges in protecting user privacy while also ensuring robust cybersecurity?</b><small>Fintech Festival Thailand</small></div><span>Financial · International</span></div>
+<div class="cvrow" data-search="blockchain security 101 3rd world blockchain congress blockchain international 2023"><div><b>Blockchain Security 101</b><small>3rd World Blockchain Congress</small></div><span>Blockchain · International</span></div>
+<div class="cvrow" data-search="why blockchain? starfindo blockchain national 2023"><div><b>Why Blockchain?</b><small>Starfindo</small></div><span>Blockchain · National</span></div>
+<div class="cvrow" data-search="how does blockchain stand in cybersecurity? widya security blockchain, cybersecurity national 2023"><div><b>How Does Blockchain Stand in Cybersecurity?</b><small>Widya Security</small></div><span>Blockchain, Cybersecurity · National</span></div>
+<div class="cvrow" data-search="learning about sharia blockchain and absi mission in indonesia cindrum blockchain national 2023"><div><b>Learning About Sharia Blockchain and ABSI Mission in Indonesia</b><small>Cindrum</small></div><span>Blockchain · National</span></div>
+<div class="cvrow" data-search="seminar islamic digital finance — tamkin institut tazkia financial national 2023"><div><b><a href="https://jurnal.tazkia.ac.id/index.php/tamkin/article/view/490" target="_blank" rel="noopener">Seminar Islamic Digital Finance — TAMKIN ↗</a></b><small>Institut Tazkia</small></div><span>Financial · National</span></div>
+<div class="cvrow" data-search="blockchain education &amp; academy — nakama × kominfo nakama.id × kominfo blockchain national 2023"><div><b><a href="https://nakama.id/news/detail/blockchain-education-and-academy-seri-ke-2-nakamaid-berkolaborasi-dengan-kominfo-untuk-mengedukasi-web3" target="_blank" rel="noopener">Blockchain Education &amp; Academy — Nakama × Kominfo ↗</a></b><small>Nakama.id × KOMINFO</small></div><span>Blockchain · National</span></div>
+</div></details>
+<details class="cvgroup"><summary>2022 · 1 speakership</summary><div class="cvlist"><div class="cvrow" data-search="bali digital fashion week 2022 — blockchain 101 bali digital fashion week blockchain national 2022"><div><b><a href="https://correcto.id/beranda/read/58644/hari-kelima-bali-digital-fashion-week-2022-hadirkan-virtual-masterclass-seputar-blockchain" target="_blank" rel="noopener">Bali Digital Fashion Week 2022 — Blockchain 101 ↗</a></b><small>Bali Digital Fashion Week</small></div><span>Blockchain · National</span></div>
+</div></details>
+
+    </div>
+  </section>
+
   <section id="sosial">
     <div class="wrap">
       <div class="sectionhead"><div>
@@ -489,6 +629,233 @@ h1{line-height:1.06}h2{line-height:1.1}
     </div>
   </section>
 
+
+  <!-- CV-LENGKAP-START -->
+
+  <section id="profil">
+    <div class="wrap">
+      <div class="sectionhead"><div>
+        <h2>Profil, Pengalaman &amp; <span class="grad">Pendidikan</span></h2>
+        <p class="sub">Data lengkap dari CV Dea Saka Kurnia Putra — crypto asset analyst &amp; blockchain forensics specialist.</p>
+      </div></div>
+      <div class="about">
+        <article class="panel">
+          <h3>Profil</h3>
+          <p>Crypto asset analyst dan blockchain forensics specialist dengan pengalaman 14+ tahun di blockchain, Web3, dan aset digital, diperkuat fondasi cybersecurity. Ahli investigasi on-chain dan penelusuran transaksi lintas rantai: mengikuti aliran dana, clustering dan atribusi wallet, serta mengurai aktivitas DeFi dan mixing untuk mengungkap aktor dan pola di balik alamat.</p>
+          <p>Terampil dalam analisis keamanan smart contract, penyaringan aktivitas ilegal dan sanksi, serta penilaian risiko — mendukung investigasi AML/CFT, KYC/KYT, dan fraud dengan Chainalysis, Arkham Intelligence, IntelligenceOnChain (IOC), dan de.fi. Pemegang 17 sertifikasi profesional, telah menasihati 30+ organisasi di sektor blockchain dan keamanan.</p>
+          <div class="skills">
+            <span>Blockchain Forensics &amp; On-Chain Investigation</span><span>AML &amp; CFT</span>
+            <span>Regulatory Compliance (FATF Travel Rule, VASP, OJK/BI)</span><span>KYC/KYT &amp; Sanctions Screening</span>
+            <span>Crypto Asset Transaction Tracing</span><span>Wallet Attribution &amp; Address Clustering</span>
+            <span>Smart Contract Security Auditing</span><span>Forensic Reporting</span>
+          </div>
+          <p style="margin-top:16px"><b>Tools:</b> Chainalysis · Arkham Intelligence · IntelligenceOnChain · TRM Labs · BlockSec · Token Terminal · Whale Alert · CryptoSlate · De.Fi · DefiLlama · DeBank · SoSoValue · Nansen · Dune · Messari · GlassNode</p>
+        </article>
+        <article class="panel">
+          <h3>Pendidikan</h3>
+          <div class="cvlist" style="padding:0">
+            <div class="cvrow"><div><b>Bachelor of Applied Science in Crypto Management (BASc)</b><small>National Cyber and Crypto Polytechnic (Politeknik Siber dan Sandi Negara), Jawa Barat</small></div><span>S.Tr.MP</span></div>
+            <div class="cvrow"><div><b>Decentralized Finance Short Course</b><small>Frankfurt School of Finance &amp; Management, Frankfurt, Jerman</small></div><span>Short Course</span></div>
+            <div class="cvrow"><div><b>Bitcoin Short Course</b><small>Frankfurt School of Finance &amp; Management, Frankfurt, Jerman</small></div><span>Short Course</span></div>
+            <div class="cvrow"><div><b>Non-Fungible Token Short Course</b><small>Frankfurt School of Finance &amp; Management, Frankfurt, Jerman</small></div><span>Short Course</span></div>
+          </div>
+          <h3 style="margin-top:26px">Publikasi Riset</h3>
+          <div class="cvlist" style="padding:0"><div class="cvrow"><div><b>S-Mbank: Secure Mobile Banking Authentication Scheme Using Signcryption, Pair-Based Text Authentication, and Contactless Smart Card</b><small>15th International Conference on Quality in Research (QiR) — International Symposium on Electrical and Computer Engineering</small></div><span>2017</span></div>
+<div class="cvrow"><div><b>Evaluating Certificate Policy – Certification Practice Statement of Unique Government Certification Authority Using Public Key Infrastructure Assessment Guidelines: Research in Progress</b><small>International Seminar on Intelligent Technology and Its Applications (ISITIA)</small></div><span>2018</span></div>
+<div class="cvrow"><div><b>The Use of ISO/IEC 27001 Family of Standards in Regulatory Requirements in Some Countries</b><small>2nd International Conference on ICT for Rural Development (IC-ICTRuDev)</small></div><span>2021</span></div>
+<div class="cvrow"><div><b>IDNat-Blockchain: A Concept for Indonesia&#x27;s National Blockchain</b><small>2nd International Conference on ICT for Rural Development (IC-ICTRuDev)</small></div><span>2021</span></div>
+<div class="cvrow"><div><b>A Proposed Architecture for the Indonesia&#x27;s National Blockchain</b><small>IEEE International Conference on Cryptography, Informatics, and Cybersecurity (ICoCICs)</small></div><span>2023</span></div>
+</div>
+        </article>
+      </div>
+      <h3 style="font-family:Jost,sans-serif;font-weight:400;font-size:28px;margin:36px 0 14px">Pengalaman Kerja &amp; Organisasi</h3>
+      <div class="cvlist" style="padding:0"><div class="cvrow"><div><b>Sandiman Ahli Muda</b><small>Badan Siber dan Sandi Negara (BSSN) Republik Indonesia</small></div><span>2018 – Sekarang</span></div>
+<div class="cvrow"><div><b>Vice Chair, Permanent Committee of Cybersecurity and Critical Infrastructure Protection</b><small>Kamar Dagang dan Industri (KADIN) Indonesia</small></div><span>2025 – Sekarang</span></div>
+<div class="cvrow"><div><b>Co-Founder &amp; Vice General Secretary II</b><small>Asosiasi Digitalisasi dan Keamanan Siber Indonesia (ADIGSI)</small></div><span>2025 – Sekarang</span></div>
+<div class="cvrow"><div><b>General Treasurer &amp; Director of Talent Centre &amp; Leadership</b><small>Indonesia Blockchain Society</small></div><span>2025 – Sekarang</span></div>
+<div class="cvrow"><div><b>Founder &amp; Chairman</b><small>Asosiasi Aset Kripto Syariah Indonesia (AKSI)</small></div><span>2024 – Sekarang</span></div>
+<div class="cvrow"><div><b>Expert Council — Blockchain, Crypto Asset &amp; Cybersecurity</b><small>Masyarakat Ekonomi Syariah (MES) DK Jakarta</small></div><span>2024 – Sekarang</span></div>
+<div class="cvrow"><div><b>Fellow &amp; The Only Indonesian Representative</b><small>International Token Standardization Association (ITSA)</small></div><span>2023 – Sekarang</span></div>
+<div class="cvrow"><div><b>Fellow &amp; The Only Indonesian Representative</b><small>Environmental Carbon Offset Alliance (ECOTA)</small></div><span>2023 – Sekarang</span></div>
+<div class="cvrow"><div><b>Fellow &amp; The Only Indonesian Representative</b><small>Digital Euro Association (DEA)</small></div><span>2023 – Sekarang</span></div>
+<div class="cvrow"><div><b>Founder</b><small>Privachain — post-quantum secure Layer 1, FHE private state, Proof of Engagement</small></div><span>2026 – Sekarang</span></div>
+<div class="cvrow"><div><b>Founder</b><small>CTFy — open-source Capture the Flag, King of the Hill</small></div><span>2026 – Sekarang</span></div>
+<div class="cvrow"><div><b>Founder</b><small>Qiubit Wallet — non-custodial multi-chain wallet, Neural-FHE</small></div><span>2026 – Sekarang</span></div>
+<div class="cvrow"><div><b>Founder</b><small>iPhish — B2B Phishing-as-a-Service untuk security awareness training</small></div><span>2025 – Sekarang</span></div>
+<div class="cvrow"><div><b>Founder</b><small>XyberXecurity — one-stop cybersecurity solutions provider</small></div><span>2024 – Sekarang</span></div>
+<div class="cvrow"><div><b>Contributor</b><small>Open Standard Web3 Attack Reference (OSWAR)</small></div><span>2023 – Sekarang</span></div>
+<div class="cvrow"><div><b>Founder</b><small>Block3 — Blockchain &amp; Web3 service provider</small></div><span>2021 – 2026</span></div>
+<div class="cvrow"><div><b>Founder</b><small>Belajar Blockchain — blockchain training provider</small></div><span>2022 – 2026</span></div>
+<div class="cvrow"><div><b>Founder</b><small>Liputan Blockchain — blockchain news company</small></div><span>2024 – 2026</span></div>
+<div class="cvrow"><div><b>Founder</b><small>Halaqah Kripto — sharia-compliant crypto edtech</small></div><span>2024 – 2026</span></div>
+<div class="cvrow"><div><b>Founder</b><small>HalalFi — sharia-compliant cryptocurrency exchange</small></div><span>2024 – 2025</span></div>
+<div class="cvrow"><div><b>Vice President of Jakarta</b><small>Global Islamic Chamber of Trade and Commerce (GICTC)</small></div><span>2023 – 2025</span></div>
+<div class="cvrow"><div><b>Head of Community, Partnership &amp; Relationship</b><small>Asosiasi Blockchain Syariah Indonesia (ABSI)</small></div><span>2022 – 2024</span></div>
+<div class="cvrow"><div><b>Indonesian Expert Representative</b><small>International Organization for Standardization (ISO)</small></div><span>2021 – 2024</span></div>
+<div class="cvrow"><div><b>Founded &amp; Lead</b><small>Blockchain Founders Club (BFC) · Indonesia Blockchain Forum (IBF) · XyberXommunity (1.000+ anggota)</small></div><span>Komunitas</span></div>
+</div>
+    </div>
+  </section>
+
+  <section id="pelatihan">
+    <div class="wrap">
+      <div class="sectionhead"><div>
+        <h2>Pelatihan &amp; Sertifikasi <span class="grad">Lengkap</span></h2>
+        <p class="sub">142 pelatihan dan sertifikasi tercatat di CV (2021–2025): 31 certification dan 111 course, dari ICTTF, CertiProf, SkillFront, HubSpot Academy, Google, IBM, LinkedIn, dan lainnya.</p>
+      </div></div>
+      <input class="cvsearch" type="search" placeholder="Cari pelatihan: nama, penyelenggara, tipe…" aria-label="Cari pelatihan dan sertifikasi" data-cvfilter="pelatihan">
+      <details class="cvgroup"><summary>2025 · 3 pelatihan &amp; sertifikasi</summary><div class="cvlist"><div class="cvrow" data-search="certified ransomware protection officer (crpo) icttf certification"><div><b>Certified Ransomware Protection Officer (CRPO)</b><small>ICTTF</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="certified sme cyber security officer (cscso) icttf certification"><div><b>Certified SME Cyber Security Officer (CSCSO)</b><small>ICTTF</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="blockchain basics cyfrin updraft course"><div><b>Blockchain Basics</b><small>Cyfrin Updraft</small></div><span>Course</span></div>
+</div></details>
+<details class="cvgroup"><summary>2024 · 19 pelatihan &amp; sertifikasi</summary><div class="cvlist"><div class="cvrow" data-search="ai-based industrial control system (ics) cybersecurity week ministry of economy, trade and industry of the government of japan course"><div><b>AI-based Industrial Control System (ICS) Cybersecurity Week</b><small>Ministry of Economy, Trade and Industry of the Government of Japan</small></div><span>Course</span></div>
+<div class="cvrow" data-search="collaborating with microsoft 365 linkedin course"><div><b>Collaborating with Microsoft 365</b><small>LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="cybersecurity awareness cybersecurity terminology project management institute (pmi), national association of state boards of accountancy (nasba), &amp; linkedin course"><div><b>Cybersecurity Awareness Cybersecurity Terminology</b><small>Project Management Institute (PMI), National Association of State Boards of Accountancy (NASBA), &amp; LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="managing project stakeholders project management institute (pmi), national association of state boards of accountancy (nasba), &amp; linkedin course"><div><b>Managing Project Stakeholders</b><small>Project Management Institute (PMI), National Association of State Boards of Accountancy (NASBA), &amp; LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="managing projects with microsoft 365 project management institute (pmi) &amp; linkedin course"><div><b>Managing Projects with Microsoft 365</b><small>Project Management Institute (PMI) &amp; LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="optimizing your work with microsoft 365 linkedin course"><div><b>Optimizing Your Work with Microsoft 365</b><small>LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="project management foundations project management institute (pmi), national association of state boards of accountancy (nasba), &amp; linkedin course"><div><b>Project Management Foundations</b><small>Project Management Institute (PMI), National Association of State Boards of Accountancy (NASBA), &amp; LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="project management foundations: budgets project management institute (pmi) dan linkedin course"><div><b>Project Management Foundations: Budgets</b><small>Project Management Institute (PMI) dan LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="project management foundations: communication project management institute (pmi), national association of state boards of accountancy (nasba), &amp; linkedin course"><div><b>Project Management Foundations: Communication</b><small>Project Management Institute (PMI), National Association of State Boards of Accountancy (NASBA), &amp; LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="project management foundations: ethics project management institute (pmi), national association of state boards of accountancy (nasba), &amp; linkedin course"><div><b>Project Management Foundations: Ethics</b><small>Project Management Institute (PMI), National Association of State Boards of Accountancy (NASBA), &amp; LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="project management foundations: requirements project management institute (pmi), national association of state boards of accountancy (nasba), &amp; linkedin course"><div><b>Project Management Foundations: Requirements</b><small>Project Management Institute (PMI), National Association of State Boards of Accountancy (NASBA), &amp; LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="project management foundations: risk project management institute (pmi), national association of state boards of accountancy (nasba), &amp; linkedin course"><div><b>Project Management Foundations: Risk</b><small>Project Management Institute (PMI), National Association of State Boards of Accountancy (NASBA), &amp; LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="project management foundations: schedules project management institute (pmi), national association of state boards of accountancy (nasba), &amp; linkedin course"><div><b>Project Management Foundations: Schedules</b><small>Project Management Institute (PMI), National Association of State Boards of Accountancy (NASBA), &amp; LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="project management foundations: teams project management institute (pmi), national association of state boards of accountancy (nasba), &amp; linkedin course"><div><b>Project Management Foundations: Teams</b><small>Project Management Institute (PMI), National Association of State Boards of Accountancy (NASBA), &amp; LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="the cybersecurity threat landscape linkedin course"><div><b>The Cybersecurity Threat Landscape</b><small>LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="business intelligence foundation professional certification (bifpc) certiprof certification"><div><b>Business Intelligence Foundation Professional Certification (BIFPC)</b><small>Certiprof</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="business model canvas essentials professional certification (bmcepc) certiprof certification"><div><b>Business Model Canvas Essentials Professional Certification (BMCEPC)</b><small>Certiprof</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="cybersecurity awareness professional certification (capc) certiprof certification"><div><b>Cybersecurity Awareness Professional Certification (CAPC)</b><small>Certiprof</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="create blockchain social finance reputation and liquidity udemy course"><div><b>Create Blockchain Social Finance Reputation and Liquidity</b><small>Udemy</small></div><span>Course</span></div>
+</div></details>
+<details class="cvgroup"><summary>2023 · 40 pelatihan &amp; sertifikasi</summary><div class="cvlist"><div class="cvrow" data-search="administrative professional foundations linkedin course"><div><b>Administrative Professional Foundations</b><small>LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="career essentials in generative ai microsoft &amp; linkedin course"><div><b>Career Essentials in Generative AI</b><small>Microsoft &amp; LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="career essentials in system administration microsoft &amp; linkedin course"><div><b>Career Essentials in System Administration</b><small>Microsoft &amp; LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="entrepreneurship: finding and testing your business idea national association of state boards of accountancy (nasba) &amp; linkedin course"><div><b>Entrepreneurship: Finding and Testing Your Business Idea</b><small>National Association of State Boards of Accountancy (NASBA) &amp; LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="foundations of raising capital linkedin course"><div><b>Foundations of Raising Capital</b><small>LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="generative ai: the evolution of thoughtful online search linkedin course"><div><b>Generative AI: The Evolution of Thoughtful Online Search</b><small>LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="how to manage feeling overwhelmed linkedin course"><div><b>How to Manage Feeling Overwhelmed</b><small>LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="introduction to artificial intelligence national association of state boards of accountancy (nasba) &amp; linkedin course"><div><b>Introduction to Artificial Intelligence</b><small>National Association of State Boards of Accountancy (NASBA) &amp; LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="introduction to career skills in data analytics linkedin course"><div><b>Introduction to Career Skills in Data Analytics</b><small>LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="learning data analytics part 2: extending and applying core knowledge linkedin course"><div><b>Learning Data Analytics Part 2: Extending and Applying Core Knowledge</b><small>LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="learning data analytics: 1 foundations national association of state boards of accountancy (nasba) &amp; linkedin course"><div><b>Learning Data Analytics: 1 Foundations</b><small>National Association of State Boards of Accountancy (NASBA) &amp; LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="microsoft 365 copilot first look linkedin course"><div><b>Microsoft 365 Copilot First Look</b><small>LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="streamlining your work with copilot linkedin course"><div><b>Streamlining Your Work with Copilot</b><small>LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="what is generative ai? linkedin course"><div><b>What is Generative AI?</b><small>LinkedIn</small></div><span>Course</span></div>
+<div class="cvrow" data-search="aws certified cloud practitioner professional itronix solutions course"><div><b>AWS Certified Cloud Practitioner Professional</b><small>Itronix Solutions</small></div><span>Course</span></div>
+<div class="cvrow" data-search="assets, threats, and vulnerabilities google &amp; coursera course"><div><b>Assets, Threats, and Vulnerabilities</b><small>Google &amp; Coursera</small></div><span>Course</span></div>
+<div class="cvrow" data-search="automate cybersecurity tasks with python google &amp; coursera course"><div><b>Automate Cybersecurity Tasks with Python</b><small>Google &amp; Coursera</small></div><span>Course</span></div>
+<div class="cvrow" data-search="bug bounty: web hacking udemy course"><div><b>Bug Bounty: Web Hacking</b><small>Udemy</small></div><span>Course</span></div>
+<div class="cvrow" data-search="connect and protect: networks and network security google &amp; coursera course"><div><b>Connect and Protect: Networks and Network Security</b><small>Google &amp; Coursera</small></div><span>Course</span></div>
+<div class="cvrow" data-search="content marketing certified hubspot academy certification"><div><b>Content Marketing Certified</b><small>Hubspot Academy</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="create a voice assistant with openai&#x27;s gpt- 3 and ibm watson cognitive class course"><div><b>Create a Voice Assistant with OpenAI&#x27;s GPT- 3 and IBM Watson</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="deep learning ibm course"><div><b>Deep Learning</b><small>IBM</small></div><span>Course</span></div>
+<div class="cvrow" data-search="email marketing certified hubspot academy certification"><div><b>Email Marketing Certified</b><small>Hubspot Academy</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="foundations of cybersecurity google &amp; coursera course"><div><b>Foundations of Cybersecurity</b><small>Google &amp; Coursera</small></div><span>Course</span></div>
+<div class="cvrow" data-search="getting started with mysql command line cognitive class course"><div><b>Getting started with MySQL command line</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="google cybersecurity certificate google &amp; coursera course"><div><b>Google Cybersecurity Certificate</b><small>Google &amp; Coursera</small></div><span>Course</span></div>
+<div class="cvrow" data-search="inbound marketing certified hubspot academy certification"><div><b>Inbound Marketing Certified</b><small>Hubspot Academy</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="play it safe: manage security risks google &amp; coursera course"><div><b>Play It Safe: Manage Security Risks</b><small>Google &amp; Coursera</small></div><span>Course</span></div>
+<div class="cvrow" data-search="put it to work: prepare for cybersecurity jobs google &amp; coursera course"><div><b>Put It to Work: Prepare for Cybersecurity Jobs</b><small>Google &amp; Coursera</small></div><span>Course</span></div>
+<div class="cvrow" data-search="seo ii certified hubspot academy certification"><div><b>SEO II Certified</b><small>Hubspot Academy</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="social media certified hubspot academy certification"><div><b>Social Media Certified</b><small>Hubspot Academy</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="sound the alarm: detection and response google &amp; coursera course"><div><b>Sound the Alarm: Detection and Response</b><small>Google &amp; Coursera</small></div><span>Course</span></div>
+<div class="cvrow" data-search="tools of the trade: linux and sql google &amp; coursera course"><div><b>Tools of the Trade: Linux and SQL</b><small>Google &amp; Coursera</small></div><span>Course</span></div>
+<div class="cvrow" data-search="certified appsec practitioner (cap) the secops group certification"><div><b>Certified AppSec Practitioner (CAP)</b><small>The SecOps Group</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="lean six sigma white belt professional certification (lsswbpc) certiprof certification"><div><b>Lean Six Sigma White Belt Professional Certification (LSSWBPC)</b><small>Certiprof</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="digital marketing professional certificate (dmpc) certiprof certification"><div><b>Digital Marketing Professional Certificate (DMPC)</b><small>Certiprof</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="digital marketing certified hubspot academy certification"><div><b>Digital Marketing Certified</b><small>Hubspot Academy</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="inbound marketing optimization certified hubspot academy certification"><div><b>Inbound Marketing Optimization Certified</b><small>Hubspot Academy</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="seo certified hubspot academy certification"><div><b>SEO Certified</b><small>Hubspot Academy</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="sales enablement certified hubspot academy certification"><div><b>Sales Enablement Certified</b><small>Hubspot Academy</small></div><span>Certification</span></div>
+</div></details>
+<details class="cvgroup"><summary>2022 · 10 pelatihan &amp; sertifikasi</summary><div class="cvlist"><div class="cvrow" data-search="certified blockchain practitioner (cbp) the secops group certification"><div><b>Certified Blockchain Practitioner (CBP)</b><small>The SecOps Group</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="corporate finance #2 financial ratios udemy course"><div><b>Corporate Finance #2 Financial Ratios</b><small>Udemy</small></div><span>Course</span></div>
+<div class="cvrow" data-search="corporate finance #2 financial ratios udemy course"><div><b>Corporate Finance #2 Financial Ratios</b><small>Udemy</small></div><span>Course</span></div>
+<div class="cvrow" data-search="secrets to write a copywriting that sells like hot cakes! udemy course"><div><b>Secrets to Write a Copywriting that Sells like HOT Cakes!</b><small>Udemy</small></div><span>Course</span></div>
+<div class="cvrow" data-search="the complete leadership mastery course udemy course"><div><b>The Complete Leadership Mastery Course</b><small>Udemy</small></div><span>Course</span></div>
+<div class="cvrow" data-search="data privacy fundamentals cognitive clas course"><div><b>Data Privacy Fundamentals</b><small>Cognitive Clas</small></div><span>Course</span></div>
+<div class="cvrow" data-search="fortinet nse 1 information security awareness fortinet course"><div><b>Fortinet NSE 1 Information Security Awareness</b><small>Fortinet</small></div><span>Course</span></div>
+<div class="cvrow" data-search="digital advertising certified hubspot academy certification"><div><b>Digital Advertising Certified</b><small>Hubspot Academy</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="frictionless sales certified hubspot academy certification"><div><b>Frictionless Sales Certified</b><small>Hubspot Academy</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="sales management certification hubspot academy certification"><div><b>Sales Management Certification</b><small>Hubspot Academy</small></div><span>Certification</span></div>
+</div></details>
+<details class="cvgroup"><summary>2021 · 70 pelatihan &amp; sertifikasi</summary><div class="cvlist"><div class="cvrow" data-search="digital marketing itronix solutions course"><div><b>Digital Marketing</b><small>Itronix Solutions</small></div><span>Course</span></div>
+<div class="cvrow" data-search="certified insurance industry fundamentals™ (ciif™) skillfront certification"><div><b>Certified Insurance Industry Fundamentals™ (CIIF™)</b><small>SkillFront</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="accelerated deep learning with gpu ibm &amp; cognitive class course"><div><b>Accelerated Deep Learning with GPU</b><small>IBM &amp; Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="accessing hadoop data using hive cognitive class course"><div><b>Accessing Hadoop Data Using Hive</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="apply end to end security to a cloud application cognitive class course"><div><b>Apply end to end security to a cloud application</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="big data 101 cognitive class course"><div><b>Big Data 101</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="big data foundations - level 1 ibm course"><div><b>Big Data Foundations - Level 1</b><small>IBM</small></div><span>Course</span></div>
+<div class="cvrow" data-search="blockchain essentials v2 ibm course"><div><b>Blockchain Essentials V2</b><small>IBM</small></div><span>Course</span></div>
+<div class="cvrow" data-search="blockchain essentials cognitive class &amp; developerworks course"><div><b>Blockchain Essentials</b><small>Cognitive Class &amp; developerWorks</small></div><span>Course</span></div>
+<div class="cvrow" data-search="blockchain foundation developer v2 ibm course"><div><b>Blockchain Foundation Developer V2</b><small>IBM</small></div><span>Course</span></div>
+<div class="cvrow" data-search="build your own chatbot - level 1 ibm course"><div><b>Build Your Own Chatbot - Level 1</b><small>IBM</small></div><span>Course</span></div>
+<div class="cvrow" data-search="build your own chatbots cognitive class course"><div><b>Build Your Own Chatbots</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="build an iot blockchain network for a supply chain cognitive class course"><div><b>Build an IoT Blockchain Network for a Supply Chain</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="certified associate in scrum fundamentals™ (casf™) skillfront certification"><div><b>Certified Associate in Scrum Fundamentals™ (CASF™)</b><small>SkillFront</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="cloud core ibm course"><div><b>Cloud Core</b><small>IBM</small></div><span>Course</span></div>
+<div class="cvrow" data-search="cloud essentials ibm course"><div><b>Cloud Essentials</b><small>IBM</small></div><span>Course</span></div>
+<div class="cvrow" data-search="containers &amp; kubernetes essentials ibm course"><div><b>Containers &amp; Kubernetes Essentials</b><small>IBM</small></div><span>Course</span></div>
+<div class="cvrow" data-search="data analysis using python ibm &amp; cognitive class course"><div><b>Data Analysis Using Python</b><small>IBM &amp; Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="data privacy fundamentals cognitive class course"><div><b>Data Privacy Fundamentals</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="data science foundations - level 1 ibm course"><div><b>Data Science Foundations - Level 1</b><small>IBM</small></div><span>Course</span></div>
+<div class="cvrow" data-search="data science methodologies ibm &amp; cognitive class course"><div><b>Data Science Methodologies</b><small>IBM &amp; Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="data science for business - level 1 ibm course"><div><b>Data Science for Business - Level 1</b><small>IBM</small></div><span>Course</span></div>
+<div class="cvrow" data-search="data visualization with r ibm &amp; cognitive class course"><div><b>Data Visualization with R</b><small>IBM &amp; Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="dataops methodology ibm &amp; cognitive class course"><div><b>DataOps Methodology</b><small>IBM &amp; Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="deep learning essentials ibm course"><div><b>Deep Learning Essentials</b><small>IBM</small></div><span>Course</span></div>
+<div class="cvrow" data-search="deep learning fundamentals by deeplearning.tv &amp; cognitive class course"><div><b>Deep Learning Fundamentals by</b><small>DeepLearning.TV &amp; Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="digital analytics &amp; regression cognitive class course"><div><b>Digital Analytics &amp; Regression</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="docker essentials: a developer introduction ibm &amp; cognitive class course"><div><b>Docker Essentials: A Developer Introduction</b><small>IBM &amp; Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="game-playing ai with swift for tensorflow (s4tf) ibm &amp; cognitive class course"><div><b>Game-playing AI with Swift for TensorFlow (S4TF)</b><small>IBM &amp; Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="google fundamentals of digital marketing google digital garage course"><div><b>Google Fundamentals of Digital Marketing</b><small>Google Digital Garage</small></div><span>Course</span></div>
+<div class="cvrow" data-search="hadoop data access - level 1 ibm course"><div><b>Hadoop Data Access - Level 1</b><small>IBM</small></div><span>Course</span></div>
+<div class="cvrow" data-search="hadoop programming - level 1 ibm course"><div><b>Hadoop Programming - Level 1</b><small>IBM</small></div><span>Course</span></div>
+<div class="cvrow" data-search="hybrid cloud conference – app security and threat modeler lab cognitive class course"><div><b>Hybrid Cloud Conference – App Security and Threat Modeler Lab</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="hybrid cloud conference – microservices architect ibm course"><div><b>Hybrid Cloud Conference – Microservices Architect</b><small>IBM</small></div><span>Course</span></div>
+<div class="cvrow" data-search="hybrid cloud conference – microservices lab cognitive class course"><div><b>Hybrid Cloud Conference – Microservices Lab</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="hybrid cloud conference – pipeline builder ibm course"><div><b>Hybrid Cloud Conference – Pipeline Builder</b><small>IBM</small></div><span>Course</span></div>
+<div class="cvrow" data-search="hybrid cloud conference – pipelines lab cognitive class course"><div><b>Hybrid Cloud Conference – Pipelines Lab</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="hybrid cloud conference – serverless innovator ibm course"><div><b>Hybrid Cloud Conference – Serverless Innovator</b><small>IBM</small></div><span>Course</span></div>
+<div class="cvrow" data-search="hybrid cloud conference – serverless lab cognitive class course"><div><b>Hybrid Cloud Conference – Serverless Lab</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="hybrid cloud conference – service mesh lab ibm course"><div><b>Hybrid Cloud Conference – Service Mesh Lab</b><small>IBM</small></div><span>Course</span></div>
+<div class="cvrow" data-search="ibm blockchain foundation developer cognitive class course"><div><b>IBM Blockchain Foundation Developer</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="ibm cloud essentials v3 cognitive class course"><div><b>IBM Cloud Essentials V3</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="iso 9001 quality management systems associate™ (qmsa™) skillfront certification"><div><b>ISO 9001 Quality Management Systems Associate™ (QMSA™)</b><small>SkillFront</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="iso/iec 20000 it service management associate™ (iso/iec 20000 itsma™) skillfront certification"><div><b>ISO/IEC 20000 IT Service Management Associate™ (ISO/IEC 20000 ITSMA™)</b><small>SkillFront</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="iso/iec 27001 information security associate™ (isa™) skillfront certification"><div><b>ISO/IEC 27001 Information Security Associate™ (ISA™)</b><small>SkillFront</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="introduction to cloud cognitive class course"><div><b>Introduction to Cloud</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="introduction to containers, kubernetes, and openshift cognitive class course"><div><b>Introduction to Containers, Kubernetes, and OpenShift</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="introduction to data science cognitive class course"><div><b>Introduction to Data Science</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="introduction to machine learning with sound ibm &amp; cognitive class course"><div><b>Introduction to Machine Learning with Sound</b><small>IBM &amp; Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="lean foundations professional certification™ (lfpc™) skillfront certification"><div><b>Lean Foundations Professional Certification™ (LFPC™)</b><small>SkillFront</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="machine learning with python - level 1 ibm &amp; cognitive class course"><div><b>Machine Learning with Python - Level 1</b><small>IBM &amp; Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="machine learning with r ibm &amp; cognitive class course"><div><b>Machine Learning with R</b><small>IBM &amp; Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="machine learning with apache systemml cognitive class course"><div><b>Machine learning with Apache SystemML</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="mapreduce and yarn by big data university &amp; cognitive class course"><div><b>MapReduce and YARN by</b><small>Big Data University &amp; Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="principles of reactive architecture cognitive class course"><div><b>Principles of Reactive Architecture</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="python 101 for data science ibm &amp; cognitive class course"><div><b>Python 101 for Data Science</b><small>IBM &amp; Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="reactive architecture introduction to reactive systems cognitive class course"><div><b>Reactive Architecture Introduction to Reactive Systems</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="simplifying data pipelines with apache kafka by big data university big data university &amp; cognitive class course"><div><b>Simplifying Data Pipelines With Apache Kafka by Big Data University</b><small>Big Data University &amp; Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="spark fundamentals i ibm &amp; cognitive class course"><div><b>Spark Fundamentals I</b><small>IBM &amp; Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="using hbase for real-time access to your big data cognitive class course"><div><b>Using HBase for Real-time Access to your Big Data</b><small>Cognitive Class</small></div><span>Course</span></div>
+<div class="cvrow" data-search="foundations of business and entrepreneurship™ skillfront certification"><div><b>Foundations Of Business And Entrepreneurship™</b><small>SkillFront</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="advanced google analytics google digital academy course"><div><b>Advanced Google Analytics</b><small>Google Digital Academy</small></div><span>Course</span></div>
+<div class="cvrow" data-search="getting started with google analytics 360 google digital academy course"><div><b>Getting Started With Google Analytics 360</b><small>Google Digital Academy</small></div><span>Course</span></div>
+<div class="cvrow" data-search="google analytics for beginners google digital academy course"><div><b>Google Analytics for Beginners</b><small>Google Digital Academy</small></div><span>Course</span></div>
+<div class="cvrow" data-search="google analytics for power users google digital academy course"><div><b>Google Analytics for Power Users</b><small>Google Digital Academy</small></div><span>Course</span></div>
+<div class="cvrow" data-search="google tag manager fundamentals google digital academy course"><div><b>Google Tag Manager Fundamentals</b><small>Google Digital Academy</small></div><span>Course</span></div>
+<div class="cvrow" data-search="introduction to data studio google digital academy course"><div><b>Introduction to Data Studio</b><small>Google Digital Academy</small></div><span>Course</span></div>
+<div class="cvrow" data-search="cyber security foundation professional certificate - csfpc™ skillfront certification"><div><b>Cyber Security Foundation Professional Certificate - CSFPC™</b><small>SkillFront</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="remote work and virtual collaboration professional certificate - rwvcpc™ skillfront certification"><div><b>Remote Work and Virtual Collaboration Professional Certificate - RWVCPC™</b><small>SkillFront</small></div><span>Certification</span></div>
+<div class="cvrow" data-search="scrum foundation professional certificate - sfpc™ skillfront certification"><div><b>Scrum Foundation Professional Certificate - SFPC™</b><small>SkillFront</small></div><span>Certification</span></div>
+</div></details>
+
+    </div>
+  </section>
+  <!-- CV-LENGKAP-END -->
+
   <section id="tentang">
     <div class="wrap">
       <div class="sectionhead"><div><h2>Tentang <span class="grad">Saya</span></h2></div></div>
@@ -515,6 +882,7 @@ h1{line-height:1.06}h2{line-height:1.1}
   <div class="wrap foot">
     <span>© <span id="year"></span> Dea Saka Kurnia Putra · PutraTalks</span>
     <span>putratalks.vercel.app</span>
+    <a class="btn primary" href="https://wa.me/628566700000" target="_blank" rel="noopener" aria-label="Connect via WhatsApp">Connect ↗</a>
   </div>
 </footer>
 
@@ -729,5 +1097,23 @@ document.getElementById("year").textContent=new Date().getFullYear();
   show("berita");
 })();
 </script>
-<footer style="text-align:center;padding:18px 16px 90px;font-size:12px;opacity:.75;line-height:1.6">© 2026 Dea Saka Kurnia Putra. Seluruh hak cipta dilindungi.<br>Dilarang menyalin, mendistribusikan, memodifikasi, dan melakukan Reverse Engineering tanpa izin tertulis.</footer></body>
+<footer style="text-align:center;padding:18px 16px 90px;font-size:12px;opacity:.75;line-height:1.6">© 2026 Dea Saka Kurnia Putra. Seluruh hak cipta dilindungi.<br>Dilarang menyalin, mendistribusikan, memodifikasi, dan melakukan Reverse Engineering tanpa izin tertulis.</footer>
+<script>
+document.querySelectorAll("[data-cvfilter]").forEach(function(input){
+  var sec=document.getElementById(input.dataset.cvfilter);
+  input.addEventListener("input",function(){
+    var q=input.value.trim().toLowerCase();
+    sec.querySelectorAll(".cvgroup").forEach(function(g){
+      var visible=0;
+      g.querySelectorAll(".cvrow").forEach(function(r){
+        var show=!q||r.dataset.search.indexOf(q)>-1;
+        r.style.display=show?"":"none"; if(show)visible++;
+      });
+      g.style.display=visible?"":"none";
+      if(q&&visible)g.open=true;
+    });
+  });
+});
+</script>
+</body>
 </html>
