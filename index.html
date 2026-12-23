@@ -174,6 +174,25 @@ h1{line-height:1.06}h2{line-height:1.1}
 .badge p{color:var(--muted);font-size:13px;margin:0;line-height:1.6}
 @media(max-width:900px){.hofgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.hofgrid{grid-template-columns:1fr}}
+.ytgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ytvideo{border:1px solid var(--line);border-radius:4px;background:var(--panel);padding:14px;position:relative;overflow:hidden}
+.ytvideo:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--streak)}
+.ytplay{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#000;cursor:pointer;aspect-ratio:16/9}
+.ytplay img{width:100%;height:100%;object-fit:cover;display:block}
+.ytplay iframe{width:100%;height:100%;border:0;display:block}
+.ytbtn{position:absolute;inset:0;margin:auto;width:58px;height:42px;display:grid;place-items:center;background:#21D138;color:#080A09;border-radius:4px;font-size:18px}
+.ytplay:hover .ytbtn{background:#3FE055}
+.ytvideo h3{font-family:Jost,sans-serif;font-weight:400;font-size:18px;margin:12px 0 4px;letter-spacing:.02em}
+.ytvideo p{color:var(--muted);font-size:13px;margin:0}
+.ytvideo p a{color:#21D138;text-decoration:none;font-weight:600}
+.linklist{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px}
+.linkitem{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:13px 2px;border-bottom:1px solid var(--line);text-decoration:none}
+.linkitem b{font-family:Jost,sans-serif;font-weight:400;font-size:17px;letter-spacing:.02em}
+.linkitem span{color:var(--muted);font-size:12.5px;text-align:right;font-family:"JetBrains Mono",monospace;white-space:nowrap}
+.linkitem:hover b{color:#21D138}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 20px}
+@media(max-width:900px){.ytgrid{grid-template-columns:repeat(2,1fr)}.linklist{grid-template-columns:1fr}}
+@media(max-width:620px){.ytgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -188,7 +207,7 @@ h1{line-height:1.06}h2{line-height:1.1}
       <span>PutraTalks<small>Dea Saka Kurnia Putra</small></span>
     </a>
     <nav class="navlinks" aria-label="Navigasi utama">
-      <a href="#karya">Karya Live</a><a href="#sertifikasi">Sertifikasi</a><a href="#media">Media</a><a href="#youtube">YouTube</a><a href="#github">GitHub</a><a href="#tentang">Tentang</a>
+      <a href="#karya">Karya Live</a><a href="#sertifikasi">Sertifikasi</a><a href="#media">Media &amp; Speakership</a><a href="#youtube">YouTube</a><a href="#github">GitHub</a><a href="#tentang">Tentang</a>
     </nav>
   </div>
 </header>
@@ -249,16 +268,76 @@ h1{line-height:1.06}h2{line-height:1.1}
   <section id="media">
     <div class="wrap">
       <div class="sectionhead"><div>
-        <h2>Pemberitaan <span class="grad">Media</span></h2>
-        <p class="sub">Liputan, profil, dan panggung industri yang menampilkan Dea Saka Kurnia Putra.</p>
+        <h2>Pemberitaan, Social &amp; <span class="grad">Speakership</span></h2>
+        <p class="sub">22 pemberitaan dan profil, 12 penyebutan social media, dan 22 panggung speakership dengan tautannya. Speaker at 120++ international events on cybersecurity &amp; Web3.</p>
       </div></div>
-      <div class="grid"><article class="card press"><div class="icon" aria-hidden="true">H</div><span class="tag">Halopadang</span><h3>Kadin Waspadai Ancaman Malware Jadi Bisnis Baru Mirip Franchise</h3><p>Pemberitaan peringatan Kadin soal malware sebagai model bisnis kriminal menyerupai franchise.</p><div class="cardfoot"><span class="domain">Pemberitaan / profil</span><a class="visit" href="https://halopadang.id/34689/kadin-waspadai-ancaman-malware-jadi-bisnis-baru-mirip-franchise/" target="_blank" rel="noopener">Baca ↗</a></div></article>
-<article class="card press"><div class="icon" aria-hidden="true">MK</div><span class="tag">Muhammadiyah Kota Bekasi</span><h3>Generasi Muda dan Dunia Kripto: Antara Peluang dan Prinsip Syariah</h3><p>Liputan sesi Nushafest 2025 tentang kripto dari perspektif syariah.</p><div class="cardfoot"><span class="domain">Pemberitaan / profil</span><a class="visit" href="https://muhammadiyahkotabekasi.org/2025/09/27/generasi-muda-dan-dunia-kripto-antara-peluang-dan-prinsip-syariah/" target="_blank" rel="noopener">Baca ↗</a></div></article>
-<article class="card press"><div class="icon" aria-hidden="true">TC</div><span class="tag">This Cirebon</span><h3>Profil Dea Saka Kurnia Putra: dari BSSN ke Blockchain Syariah</h3><p>Profil perjalanan karier keamanan siber dan blockchain syariah.</p><div class="cardfoot"><span class="domain">Pemberitaan / profil</span><a class="visit" href="https://thiscrb.com/dea-saka-kurnia-putra-dari-bssn-ke-raja-blockchain-syariah/" target="_blank" rel="noopener">Baca ↗</a></div></article>
-<article class="card press"><div class="icon" aria-hidden="true">T</div><span class="tag">Taalenta</span><h3>Profil Expert Dea Saka Kurnia Putra</h3><p>Halaman profil expert dan mentor di platform Taalenta.</p><div class="cardfoot"><span class="domain">Pemberitaan / profil</span><a class="visit" href="https://taalenta.id/en/experts/dea-saka-kurnia-putra" target="_blank" rel="noopener">Baca ↗</a></div></article>
-<article class="card press"><div class="icon" aria-hidden="true">F</div><span class="tag">FinSecurT</span><h3>FinSecurT Indonesia — BFSI Cybersecurity Summit</h3><p>Tercantum sebagai pembicara industri keamanan siber sektor keuangan.</p><div class="cardfoot"><span class="domain">Pemberitaan / profil</span><a class="visit" href="https://www.finsecurt.com/" target="_blank" rel="noopener">Baca ↗</a></div></article>
-<article class="card press"><div class="icon" aria-hidden="true">C</div><span class="tag">CyberSecIndonesia</span><h3>CyberSecIndonesia 2025</h3><p>Halaman acara keamanan siber Indonesia (CSID 2025).</p><div class="cardfoot"><span class="domain">Pemberitaan / profil</span><a class="visit" href="https://cybersecasia.org/csid2025" target="_blank" rel="noopener">Baca ↗</a></div></article>
-</div>
+      <div class="tabs" role="group" aria-label="Kelompok pemberitaan">
+        <button class="filter" type="button" data-ltab="berita" aria-pressed="true">Pemberitaan · 22</button>
+        <button class="filter" type="button" data-ltab="social" aria-pressed="false">Social Media · 12</button>
+        <button class="filter" type="button" data-ltab="speak" aria-pressed="false">Speakership · 22</button>
+      </div>
+      <div class="linklist" data-lpanel="berita">
+<a class="linkitem" href="https://halopadang.id/34689/kadin-waspadai-ancaman-malware-jadi-bisnis-baru-mirip-franchise/" target="_blank" rel="noopener"><b>Kadin Waspadai Ancaman Malware Jadi Bisnis Baru Mirip Franchise</b><span>Halopadang ↗</span></a>
+<div class="linkitem"><b>Liputan Dea Saka Kurnia Putra (1)</b><span>Nabamart · tautan menyusul</span></div>
+<div class="linkitem"><b>Liputan Dea Saka Kurnia Putra (2)</b><span>Nabamart · tautan menyusul</span></div>
+<a class="linkitem" href="https://thiscrb.com/dea-saka-kurnia-putra-dari-bssn-ke-raja-blockchain-syariah/" target="_blank" rel="noopener"><b>Dea Saka Kurnia Putra: Dari BSSN ke Raja Blockchain Syariah</b><span>This Cirebon ↗</span></a>
+<a class="linkitem" href="https://thiscrb.com/dea-saka-kurnia-putra-penggerak-kripto-syariah-untuk-maqasid/" target="_blank" rel="noopener"><b>Dea Saka Kurnia Putra: Penggerak Kripto Syariah untuk Maqasid</b><span>This Cirebon ↗</span></a>
+<a class="linkitem" href="https://muhammadiyahkotabekasi.org/2025/09/27/generasi-muda-dan-dunia-kripto-antara-peluang-dan-prinsip-syariah/" target="_blank" rel="noopener"><b>Generasi Muda dan Dunia Kripto: Antara Peluang dan Prinsip Syariah</b><span>Muhammadiyah Kota Bekasi ↗</span></a>
+<div class="linkitem"><b>Liputan Nushafest (2)</b><span>Muhammadiyah Kota Bekasi · tautan menyusul</span></div>
+<div class="linkitem"><b>Liputan Nushafest (3)</b><span>Muhammadiyah Kota Bekasi · tautan menyusul</span></div>
+<div class="linkitem"><b>Liputan Dea Saka Kurnia Putra</b><span>Stabilitas.id · tautan menyusul</span></div>
+<a class="linkitem" href="https://beritainspiratif.com/read/71001" target="_blank" rel="noopener"><b>HIMA Manajemen UMB Gelar Seminar Internasional 2026</b><span>BeritaInspiratif ↗</span></a>
+<div class="linkitem"><b>Liputan Dea Saka Kurnia Putra</b><span>BeInCrypto Indonesia · tautan menyusul</span></div>
+<div class="linkitem"><b>Liputan Dea Saka Kurnia Putra</b><span>CoinFolks · tautan menyusul</span></div>
+<a class="linkitem" href="https://correcto.id/beranda/read/58643/tuhu-nugraha-bahas-peluang-metaverse-di-masa-depan-dalam-virtual-masterclass-bdfw-2022" target="_blank" rel="noopener"><b>Virtual Masterclass BDFW 2022: Peluang Metaverse</b><span>Correcto ↗</span></a>
+<a class="linkitem" href="https://correcto.id/beranda/read/58644/hari-kelima-bali-digital-fashion-week-2022-hadirkan-virtual-masterclass-seputar-blockchain" target="_blank" rel="noopener"><b>Hari Kelima BDFW 2022: Virtual Masterclass Blockchain</b><span>Correcto ↗</span></a>
+<div class="linkitem"><b>Liputan Dea Saka Kurnia Putra</b><span>Tingkap · tautan menyusul</span></div>
+<div class="linkitem"><b>Liputan Dea Saka Kurnia Putra</b><span>Nakama · tautan menyusul</span></div>
+<div class="linkitem"><b>Liputan Dea Saka Kurnia Putra</b><span>CSIRT Makassar · tautan menyusul</span></div>
+<a class="linkitem" href="https://jurnal.tazkia.ac.id/index.php/tamkin/article/view/490" target="_blank" rel="noopener"><b>Integration of Tridharma in the Islamic Digital Finance Course</b><span>Jurnal TAMKIN Tazkia ↗</span></a>
+<a class="linkitem" href="https://belajardigramedia.id/gramedia-academy/" target="_blank" rel="noopener"><b>Mentor Bisnis dan Manajemen — Dea Saka Kurnia Putra, S.Tr.MP</b><span>Gramedia Academy ↗</span></a>
+<a class="linkitem" href="https://taalenta.id/en/experts/dea-saka-kurnia-putra" target="_blank" rel="noopener"><b>Profil Expert Dea Saka Kurnia Putra</b><span>Taalenta ↗</span></a>
+<a class="linkitem" href="https://humantic.ai/public-profile/dea-saka-kurnia-putra-6f821fc8f15d06b4" target="_blank" rel="noopener"><b>Profil Dea Saka Kurnia Putra</b><span>Humantic ↗</span></a>
+<a class="linkitem" href="https://orcid.org/0000-0002-2997-0436" target="_blank" rel="noopener"><b>ORCID 0000-0002-2997-0436</b><span>ORCID ↗</span></a>
+      </div>
+      <div class="linklist" data-lpanel="social" style="display:none">
+<a class="linkitem" href="https://www.instagram.com/p/DO7oF2TEzR3/" target="_blank" rel="noopener"><b>Speaker Nushafest 2025 — Crypto World from Sharia</b><span>Instagram @nushafest ↗</span></a>
+<a class="linkitem" href="https://www.instagram.com/p/DQCMEP5E0_n/" target="_blank" rel="noopener"><b>Kutipan Nushafest 2025 — literasi finansial syariah</b><span>Instagram @nushafest ↗</span></a>
+<a class="linkitem" href="https://www.instagram.com/p/DQtNUCYkdyP/" target="_blank" rel="noopener"><b>Cybersecurity untuk Melindungi Bisnis Anda — ASABA × Kaspersky</b><span>Instagram @asabainnotech ↗</span></a>
+<a class="linkitem" href="https://www.instagram.com/p/DIinS6MJd5b/" target="_blank" rel="noopener"><b>Membangun Ekonomi di Tengah Krisis Lewat Kripto Syariah — Fasset × AKSI</b><span>Instagram @fasset_id ↗</span></a>
+<a class="linkitem" href="https://www.instagram.com/reel/DJWiY1bJFsu/" target="_blank" rel="noopener"><b>Recap seminar Fasset × AKSI</b><span>Instagram @fasset_id ↗</span></a>
+<a class="linkitem" href="https://www.instagram.com/p/DPIgNZrkkDt/" target="_blank" rel="noopener"><b>Private Key, Public Risk — Webinar Eps-8</b><span>Instagram @revolusiber ↗</span></a>
+<a class="linkitem" href="https://www.instagram.com/p/DRUYw4oD5Nk/" target="_blank" rel="noopener"><b>Mentoring Beasiswa Bakti Asa UI</b><span>Instagram @baktiasaui ↗</span></a>
+<a class="linkitem" href="https://www.instagram.com/p/DGsfXKTyC_g/" target="_blank" rel="noopener"><b>Webinar Crypto FoSSEI</b><span>Instagram @fosseinasional ↗</span></a>
+<a class="linkitem" href="https://www.instagram.com/p/DLpRTy0yWa7/" target="_blank" rel="noopener"><b>Panel DTI-CX 2025 — Insurance in the Age of AI</b><span>Instagram @digitaltransformation.id ↗</span></a>
+<a class="linkitem" href="https://www.instagram.com/p/Db-hzKbFjmk/" target="_blank" rel="noopener"><b>Beyond ISO 27001 Certification</b><span>Instagram @mitrais ↗</span></a>
+<a class="linkitem" href="https://www.mitrais.com/id/webinars/cyber-security/beyond-iso-27001-certification-apakah-kontrol-keamanan-anda-benar-benar-berjalan/" target="_blank" rel="noopener"><b>Beyond ISO 27001 Certification — webinar</b><span>LinkedIn Mitrais ↗</span></a>
+<a class="linkitem" href="https://www.linkedin.com/in/deasakakurniaputra/" target="_blank" rel="noopener"><b>Profil LinkedIn — 12.383 followers</b><span>LinkedIn ↗</span></a>
+      </div>
+      <div class="linklist" data-lpanel="speak" style="display:none">
+<a class="linkitem" href="https://www.finsecurt.com/" target="_blank" rel="noopener"><b>FinSecurT Indonesia 2026 — BFSI Cybersecurity Summit</b><span>2026 ↗</span></a>
+<a class="linkitem" href="https://asocio.aptiknas.org/" target="_blank" rel="noopener"><b>ASOCIO Digital & AI Summit 2026</b><span>2026 ↗</span></a>
+<a class="linkitem" href="http://digitaltransformation.co.id/wp-content/uploads/2026/06/Conference-Agenda-Cyber-Resilience-Defense-Conference-Expo-2026.pdf" target="_blank" rel="noopener"><b>Cyber Resilience & Defense Conference & Expo 2026 — moderator</b><span>2026 ↗</span></a>
+<a class="linkitem" href="https://www.mitrais.com/id/webinars/cyber-security/beyond-iso-27001-certification-apakah-kontrol-keamanan-anda-benar-benar-berjalan/" target="_blank" rel="noopener"><b>Mitrais — Beyond ISO 27001 Certification</b><span>2026 ↗</span></a>
+<a class="linkitem" href="https://beritainspiratif.com/read/71001" target="_blank" rel="noopener"><b>International Seminar HIMA Manajemen UMB</b><span>2026 ↗</span></a>
+<a class="linkitem" href="https://app.taalenta.id/lp/plm/brief.pdf" target="_blank" rel="noopener"><b>Taalenta PLM — Privacy Law Masterclass</b><span>2026 ↗</span></a>
+<a class="linkitem" href="https://cybersecasia.org/csid2025" target="_blank" rel="noopener"><b>CyberSecIndonesia 2025 (CSID 2025)</b><span>2025 ↗</span></a>
+<a class="linkitem" href="https://cybersecasia.org/indonesia" target="_blank" rel="noopener"><b>CyberSecIndonesia 2024 (CSID 2024)</b><span>2024 ↗</span></a>
+<a class="linkitem" href="https://www.instagram.com/p/DO7oF2TEzR3/" target="_blank" rel="noopener"><b>Nushafest 2025 — Crypto World from Sharia</b><span>2025 ↗</span></a>
+<div class="linkitem"><b>Cybersecurity Connect</b><span>— · tautan menyusul</span></div>
+<a class="linkitem" href="https://www.instagram.com/p/DQtNUCYkdyP/" target="_blank" rel="noopener"><b>Kaspersky × ASABA — Cybersecurity untuk Bisnis</b><span>2025 ↗</span></a>
+<a class="linkitem" href="https://www.instagram.com/p/DPIgNZrkkDt/" target="_blank" rel="noopener"><b>Revolusiber — Private Key, Public Risk</b><span>2025 ↗</span></a>
+<a class="linkitem" href="https://www.instagram.com/p/DIinS6MJd5b/" target="_blank" rel="noopener"><b>Fasset × AKSI — Kripto Syariah</b><span>2025 ↗</span></a>
+<div class="linkitem"><b>Titanium Meetup</b><span>— · tautan menyusul</span></div>
+<a class="linkitem" href="https://taalenta.id/app/lp/bcf/brief" target="_blank" rel="noopener"><b>Taalenta BCF — Blockchain Fundamentals</b><span>2024 ↗</span></a>
+<a class="linkitem" href="https://cloudxos.org/cloudxos_2023_indonesia" target="_blank" rel="noopener"><b>Global Data Center & Cloud Summit 2023 — moderator</b><span>2023 ↗</span></a>
+<a class="linkitem" href="https://jurnal.tazkia.ac.id/index.php/tamkin/article/view/490" target="_blank" rel="noopener"><b>Seminar Islamic Digital Finance — TAMKIN Tazkia</b><span>2023 ↗</span></a>
+<a class="linkitem" href="https://widyasecurity.com/tag/ngosec/" target="_blank" rel="noopener"><b>Widya Security Tech Talks</b><span>2022–2023 ↗</span></a>
+<div class="linkitem"><b>Nakama × Kominfo</b><span>— · tautan menyusul</span></div>
+<a class="linkitem" href="https://correcto.id/beranda/read/58644/hari-kelima-bali-digital-fashion-week-2022-hadirkan-virtual-masterclass-seputar-blockchain" target="_blank" rel="noopener"><b>Bali Digital Fashion Week 2022 — Blockchain 101</b><span>2022 ↗</span></a>
+<a class="linkitem" href="https://www.instagram.com/p/DRUYw4oD5Nk/" target="_blank" rel="noopener"><b>Mentoring Bakti Asa UI</b><span>2025 ↗</span></a>
+<a class="linkitem" href="https://www.instagram.com/p/DGsfXKTyC_g/" target="_blank" rel="noopener"><b>Webinar Crypto FoSSEI Nasional</b><span>2025 ↗</span></a>
+      </div>
     </div>
   </section>
 
@@ -281,23 +360,37 @@ h1{line-height:1.06}h2{line-height:1.1}
   <section id="youtube">
     <div class="wrap">
       <div class="sectionhead"><div>
-        <h2>YouTube <span class="grad">PutraTalks</span></h2>
-        <p class="sub">Video pilihan yang bisa langsung diputar di browser akan tampil di sini dengan thumbnail dan pemutar embed.</p>
-      </div></div>
-      <div class="ytcard">
-        <a class="ytthumb" href="https://www.youtube.com/@putratalks" target="_blank" rel="noopener" aria-label="Buka channel YouTube PutraTalks">
-          <span class="play" aria-hidden="true">▶</span>
-          <small>youtube.com/@putratalks</small>
-        </a>
-        <div>
-          <h3 style="font-size:28px;margin:0 0 10px;letter-spacing:-.03em">Channel &amp; pencarian video</h3>
-          <p style="color:var(--muted)">Video pilihan menyusul — tautan video terverifikasi akan dipasang sebagai thumbnail yang bisa diklik untuk langsung play di halaman ini. Sementara itu, buka channel atau cari penampilan Dea Saka Kurnia Putra di YouTube.</p>
-          <div class="cta">
-            <a class="btn primary" href="https://www.youtube.com/@putratalks" target="_blank" rel="noopener">Buka channel ↗</a>
-            <a class="btn" href="https://www.youtube.com/results?search_query=Dea+Saka+Kurnia+Putra" target="_blank" rel="noopener">Cari video ↗</a>
-          </div>
-        </div>
+        <h2>Galeri <span class="grad">YouTube</span></h2>
+        <p class="sub">24 video penampilan dan materi Dea Saka Kurnia Putra — klik thumbnail untuk langsung memutar di halaman ini.</p>
       </div>
+      <a class="btn" href="https://www.youtube.com/results?search_query=Dea+Saka+Kurnia+Putra" target="_blank" rel="noopener">Semua hasil pencarian ↗</a></div>
+      <div class="ytgrid" id="ytGrid">
+<article class="ytvideo" data-yt="jNMWWTgypfI"><button class="ytplay" type="button" aria-label="Putar video: Wakaf Ilmu Kripto Syariah"><img src="https://i.ytimg.com/vi/jNMWWTgypfI/hqdefault.jpg" alt="Thumbnail: Wakaf Ilmu Kripto Syariah" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>Wakaf Ilmu Kripto Syariah</h3><p>Wakaf Ilmu · <a href="https://www.youtube.com/watch?v=jNMWWTgypfI" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="LOG1hMVnHbo"><button class="ytplay" type="button" aria-label="Putar video: OTB Learning: Blockchain"><img src="https://i.ytimg.com/vi/LOG1hMVnHbo/hqdefault.jpg" alt="Thumbnail: OTB Learning: Blockchain" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>OTB Learning: Blockchain</h3><p>Salmonation · <a href="https://www.youtube.com/watch?v=LOG1hMVnHbo" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="cAV-js03hbI"><button class="ytplay" type="button" aria-label="Putar video: Kenapa Blockchain Publik?"><img src="https://i.ytimg.com/vi/cAV-js03hbI/hqdefault.jpg" alt="Thumbnail: Kenapa Blockchain Publik?" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>Kenapa Blockchain Publik?</h3><p>Taalenta · <a href="https://www.youtube.com/watch?v=cAV-js03hbI" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="hkS58vH9tLg"><button class="ytplay" type="button" aria-label="Putar video: DPO — Data Protection Officer"><img src="https://i.ytimg.com/vi/hkS58vH9tLg/hqdefault.jpg" alt="Thumbnail: DPO — Data Protection Officer" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>DPO — Data Protection Officer</h3><p>Taalenta · <a href="https://www.youtube.com/watch?v=hkS58vH9tLg" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="RfROrWcXST8"><button class="ytplay" type="button" aria-label="Putar video: Bitcoin Anonim?"><img src="https://i.ytimg.com/vi/RfROrWcXST8/hqdefault.jpg" alt="Thumbnail: Bitcoin Anonim?" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>Bitcoin Anonim?</h3><p>Taalenta · <a href="https://www.youtube.com/watch?v=RfROrWcXST8" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="GegLEbE1gS4"><button class="ytplay" type="button" aria-label="Putar video: DPIA — Data Protection Impact Assessment"><img src="https://i.ytimg.com/vi/GegLEbE1gS4/hqdefault.jpg" alt="Thumbnail: DPIA — Data Protection Impact Assessment" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>DPIA — Data Protection Impact Assessment</h3><p>Taalenta · <a href="https://www.youtube.com/watch?v=GegLEbE1gS4" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="QjyUFrcvO6Y"><button class="ytplay" type="button" aria-label="Putar video: Shadow IT"><img src="https://i.ytimg.com/vi/QjyUFrcvO6Y/hqdefault.jpg" alt="Thumbnail: Shadow IT" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>Shadow IT</h3><p>Taalenta · <a href="https://www.youtube.com/watch?v=QjyUFrcvO6Y" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="KlRrKjbiFTk"><button class="ytplay" type="button" aria-label="Putar video: Private Key, Public Risk"><img src="https://i.ytimg.com/vi/KlRrKjbiFTk/hqdefault.jpg" alt="Thumbnail: Private Key, Public Risk" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>Private Key, Public Risk</h3><p>Revolusiber · <a href="https://www.youtube.com/watch?v=KlRrKjbiFTk" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="5qbtilJG-FI"><button class="ytplay" type="button" aria-label="Putar video: Slip Gaji & Privasi Data"><img src="https://i.ytimg.com/vi/5qbtilJG-FI/hqdefault.jpg" alt="Thumbnail: Slip Gaji & Privasi Data" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>Slip Gaji & Privasi Data</h3><p>Taalenta · <a href="https://www.youtube.com/watch?v=5qbtilJG-FI" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="RmCIrIRpBD8"><button class="ytplay" type="button" aria-label="Putar video: Hapus Data & UU PDP"><img src="https://i.ytimg.com/vi/RmCIrIRpBD8/hqdefault.jpg" alt="Thumbnail: Hapus Data & UU PDP" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>Hapus Data & UU PDP</h3><p>Taalenta · <a href="https://www.youtube.com/watch?v=RmCIrIRpBD8" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="deyMoFmnW_Y"><button class="ytplay" type="button" aria-label="Putar video: NushaFest"><img src="https://i.ytimg.com/vi/deyMoFmnW_Y/hqdefault.jpg" alt="Thumbnail: NushaFest" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>NushaFest</h3><p>Niaga TV · <a href="https://www.youtube.com/watch?v=deyMoFmnW_Y" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="zXrqpsS0Ps8"><button class="ytplay" type="button" aria-label="Putar video: Telesales & Privasi"><img src="https://i.ytimg.com/vi/zXrqpsS0Ps8/hqdefault.jpg" alt="Thumbnail: Telesales & Privasi" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>Telesales & Privasi</h3><p>Taalenta · <a href="https://www.youtube.com/watch?v=zXrqpsS0Ps8" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="TMvvuq-FPok"><button class="ytplay" type="button" aria-label="Putar video: Security Tech Talks 62"><img src="https://i.ytimg.com/vi/TMvvuq-FPok/hqdefault.jpg" alt="Thumbnail: Security Tech Talks 62" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>Security Tech Talks 62</h3><p>Widya Security · <a href="https://www.youtube.com/watch?v=TMvvuq-FPok" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="nTD5YJVrH9M"><button class="ytplay" type="button" aria-label="Putar video: Public vs Private Key"><img src="https://i.ytimg.com/vi/nTD5YJVrH9M/hqdefault.jpg" alt="Thumbnail: Public vs Private Key" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>Public vs Private Key</h3><p>Taalenta · <a href="https://www.youtube.com/watch?v=nTD5YJVrH9M" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="-JZ1xM2eyuc"><button class="ytplay" type="button" aria-label="Putar video: 3Sisi"><img src="https://i.ytimg.com/vi/-JZ1xM2eyuc/hqdefault.jpg" alt="Thumbnail: 3Sisi" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>3Sisi</h3><p>DEX CAPITAL · <a href="https://www.youtube.com/watch?v=-JZ1xM2eyuc" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="D1TucmFY9-8"><button class="ytplay" type="button" aria-label="Putar video: Analytic Tech Talks 62"><img src="https://i.ytimg.com/vi/D1TucmFY9-8/hqdefault.jpg" alt="Thumbnail: Analytic Tech Talks 62" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>Analytic Tech Talks 62</h3><p>Widya Security · <a href="https://www.youtube.com/watch?v=D1TucmFY9-8" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="gZDuQPAjrnw"><button class="ytplay" type="button" aria-label="Putar video: Urun Dana Syariah Token"><img src="https://i.ytimg.com/vi/gZDuQPAjrnw/hqdefault.jpg" alt="Thumbnail: Urun Dana Syariah Token" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>Urun Dana Syariah Token</h3><p>Al Mabrook · <a href="https://www.youtube.com/watch?v=gZDuQPAjrnw" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="8nXYCrze8Hw"><button class="ytplay" type="button" aria-label="Putar video: Web3 Security"><img src="https://i.ytimg.com/vi/8nXYCrze8Hw/hqdefault.jpg" alt="Thumbnail: Web3 Security" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>Web3 Security</h3><p>Revolusiber · <a href="https://www.youtube.com/watch?v=8nXYCrze8Hw" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="byGxDlc49MM"><button class="ytplay" type="button" aria-label="Putar video: Semua Kripto Haram?"><img src="https://i.ytimg.com/vi/byGxDlc49MM/hqdefault.jpg" alt="Thumbnail: Semua Kripto Haram?" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>Semua Kripto Haram?</h3><p>Hamdi Hassyarbaini · <a href="https://www.youtube.com/watch?v=byGxDlc49MM" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="V78vOw3f-ao"><button class="ytplay" type="button" aria-label="Putar video: RoPA — Record of Processing Activities"><img src="https://i.ytimg.com/vi/V78vOw3f-ao/hqdefault.jpg" alt="Thumbnail: RoPA — Record of Processing Activities" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>RoPA — Record of Processing Activities</h3><p>Taalenta · <a href="https://www.youtube.com/watch?v=V78vOw3f-ao" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="jefcOyQgFnw"><button class="ytplay" type="button" aria-label="Putar video: Vendor & UU PDP"><img src="https://i.ytimg.com/vi/jefcOyQgFnw/hqdefault.jpg" alt="Thumbnail: Vendor & UU PDP" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>Vendor & UU PDP</h3><p>Taalenta · <a href="https://www.youtube.com/watch?v=jefcOyQgFnw" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="ggNHOVQqIPE"><button class="ytplay" type="button" aria-label="Putar video: Dampak Kebocoran Data"><img src="https://i.ytimg.com/vi/ggNHOVQqIPE/hqdefault.jpg" alt="Thumbnail: Dampak Kebocoran Data" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>Dampak Kebocoran Data</h3><p>Taalenta · <a href="https://www.youtube.com/watch?v=ggNHOVQqIPE" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="azxIUGAVf2Y"><button class="ytplay" type="button" aria-label="Putar video: ISO 27001 vs 27701"><img src="https://i.ytimg.com/vi/azxIUGAVf2Y/hqdefault.jpg" alt="Thumbnail: ISO 27001 vs 27701" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>ISO 27001 vs 27701</h3><p>Taalenta · <a href="https://www.youtube.com/watch?v=azxIUGAVf2Y" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+<article class="ytvideo" data-yt="IHykEu1lZLs"><button class="ytplay" type="button" aria-label="Putar video: Patuh UU PDP"><img src="https://i.ytimg.com/vi/IHykEu1lZLs/hqdefault.jpg" alt="Thumbnail: Patuh UU PDP" loading="lazy" width="480" height="360"><span class="ytbtn" aria-hidden="true">▶</span></button><h3>Patuh UU PDP</h3><p>Taalenta · <a href="https://www.youtube.com/watch?v=IHykEu1lZLs" target="_blank" rel="noopener">YouTube ↗</a></p></article>
+      </div>
+      <div class="more"><button class="btn" id="ytMore" type="button">Muat lagi</button></div>
     </div>
   </section>
 
@@ -503,6 +596,30 @@ document.getElementById("year").textContent=new Date().getFullYear();
       if(!document.hidden)raf=requestAnimationFrame(loop);
     });
   }
+})();
+
+/* YouTube lite-embed: 9 tampil, muat lagi; klik thumbnail -> iframe nocookie autoplay */
+(function(){
+  const items=[...document.querySelectorAll("#ytGrid .ytvideo")],btn=document.getElementById("ytMore");
+  let shown=9;
+  function paint(){items.forEach((el,i)=>el.style.display=i<shown?"":"none");
+    btn.style.display=shown<items.length?"inline-flex":"none";
+    btn.textContent="Muat lagi ("+(items.length-shown)+" video tersisa)";}
+  btn.addEventListener("click",()=>{shown+=9;paint()});
+  document.getElementById("ytGrid").addEventListener("click",e=>{
+    const b=e.target.closest(".ytplay");if(!b||b.querySelector("iframe"))return;
+    const id=b.closest(".ytvideo").dataset.yt;
+    b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="Pemutar video YouTube" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  });
+  paint();
+})();
+/* Tab pemberitaan/social/speakership */
+(function(){
+  const tabs=[...document.querySelectorAll("[data-ltab]")];if(!tabs.length)return;
+  function show(k){tabs.forEach(t=>t.setAttribute("aria-pressed",t.dataset.ltab===k));
+    document.querySelectorAll("[data-lpanel]").forEach(p=>p.style.display=p.dataset.lpanel===k?"":"none");}
+  tabs.forEach(t=>t.addEventListener("click",()=>show(t.dataset.ltab)));
+  show("berita");
 })();
 </script>
 </body>
