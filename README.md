@@ -10,4 +10,12 @@ Halaman portofolio futuristik Dea Saka Kurnia Putra untuk `putratalks.vercel.app
 - Repo GitHub publik pilihan; repo private tidak ditautkan
 - Responsif mobile, menghormati `prefers-reduced-motion`, animasi berhenti saat tab tersembunyi
 
-Deploy: unggah isi folder ini ke project Vercel `putratalks` (belum di-deploy dari workspace ini).
+Live di [putratalks.vercel.app](https://putratalks.vercel.app), terhubung ke
+repository ini untuk deploy Vercel.
+
+Konten halaman mencakup 36 badge sertifikasi asli, 23 pemberitaan media
+bertautan, 24 video YouTube, dan 107 entri speakership (46 di antaranya
+bertautan ke halaman acara atau liputan).
+
+© Dea Saka Kurnia Putra. Dilarang menyalin, mendistribusikan,
+memodifikasi, dan melakukan Reverse Engineering tanpa izin tertulis.
