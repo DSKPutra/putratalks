@@ -236,6 +236,31 @@ h1{line-height:1.06}h2{line-height:1.1}
 .cvsearch{width:100%;padding:14px 16px;margin:0 0 18px;background:var(--panel);border:1px solid var(--line);border-radius:4px;color:var(--text);font:inherit}
 .cvsearch:focus{outline:2px solid #21D138;outline-offset:2px}
 @media(max-width:620px){.cvrow{flex-direction:column;gap:4px}.cvrow>span{text-align:left;white-space:normal}}
+
+/* GitHub Activity dashboard */
+.ghstats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 16px}
+.ghstat{border:1px solid var(--line);border-radius:4px;padding:20px;background:linear-gradient(160deg,rgba(33,209,56,.10),var(--panel) 55%);position:relative;overflow:hidden}
+.ghstat:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--streak)}
+.ghstat strong{display:block;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:clamp(28px,3.6vw,42px);line-height:1}
+.ghstat span{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.ghdash{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin:0 0 18px}
+.ghchart h4,.ghach h4{margin:0 0 16px;font-family:Jost,sans-serif;font-weight:400;font-size:20px;letter-spacing:.03em}
+.ghbar{margin:0 0 14px}.ghbar label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+.ghbar label b{color:var(--text);font-family:"JetBrains Mono",monospace;font-weight:500}
+.ghtrack{height:12px;border:1px solid var(--line);background:rgba(244,244,242,.04);overflow:hidden}
+.ghfill{height:100%;background:linear-gradient(90deg,#0B5A18,#21D138,#EFFFF1)}
+.ghfill.dim{background:linear-gradient(90deg,#3a403c,#A9ADA6)}
+.ghdonutwrap{display:flex;align-items:center;gap:20px}
+.ghdonut{width:132px;height:132px;flex:0 0 auto;border-radius:50%;background:conic-gradient(#21D138 0 83.7%,rgba(244,244,242,.18) 83.7% 100%);display:grid;place-items:center}
+.ghdonut i{width:84px;height:84px;border-radius:50%;background:var(--panel);display:grid;place-items:center;text-align:center;font-style:normal;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.3}
+.ghlegend{color:var(--muted);font-size:13.5px;line-height:2}
+.ghlegend b{color:var(--text)}
+.ghachgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ghach{border:1px solid var(--line);border-radius:4px;padding:16px;background:rgba(244,244,242,.03)}
+.ghach .medal{width:64px;height:64px;margin:0 0 10px}
+.ghach p{color:var(--muted);font-size:13px;margin:0}
+@media(max-width:900px){.ghstats{grid-template-columns:repeat(2,1fr)}.ghdash{grid-template-columns:1fr}}
+@media(max-width:620px){.ghachgrid{grid-template-columns:1fr}.ghdonutwrap{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -658,9 +683,36 @@ h1{line-height:1.06}h2{line-height:1.1}
       <div class="sectionhead">
         <div>
           <h2>GitHub <span class="grad">Pilihan</span></h2>
-          <p class="sub">Repository publik pilihan dari total 62 repo. Repository private tidak ditautkan di halaman ini.</p>
+          <p class="sub">Dashboard aktivitas dan achievement GitHub @DSKPutra, snapshot 25 Desember 2026. Repository private tidak ditampilkan.</p>
         </div>
         <a class="btn" href="https://github.com/DSKPutra" target="_blank" rel="noopener">Semua repo publik ↗</a>
+      </div>
+
+      <div class="ghstats" aria-label="Statistik aktivitas GitHub">
+        <div class="ghstat"><strong>52</strong><span>repo publik</span></div>
+        <div class="ghstat"><strong>440</strong><span>commit terhitung</span></div>
+        <div class="ghstat"><strong>135</strong><span>commit 25 Des 2026</span></div>
+        <div class="ghstat"><strong>41</strong><span>pull request merged</span></div>
+      </div>
+      <div class="ghdash">
+        <article class="panel ghchart">
+          <h4>Aktivitas GitHub</h4>
+          <div class="ghbar"><label><span>Total commit terhitung (17 repo teraktif)</span><b>440</b></label><div class="ghtrack"><div class="ghfill" style="width:100%"></div></div></div>
+          <div class="ghbar"><label><span>Commit hari ini, 25 Desember 2026</span><b>135</b></label><div class="ghtrack"><div class="ghfill" style="width:30.7%"></div></div></div>
+          <div class="ghbar"><label><span>Repository publik</span><b>52</b></label><div class="ghtrack"><div class="ghfill dim" style="width:11.8%"></div></div></div>
+          <div class="ghdonutwrap" style="margin-top:22px">
+            <div class="ghdonut" role="img" aria-label="41 pull request merged dan 8 open"><i>49<br>PR</i></div>
+            <div class="ghlegend"><b>41 merged</b> · 83,7%<br><b>8 open</b> · 16,3%<br>Snapshot 25 Desember 2026, repo privat tidak ditampilkan.</div>
+          </div>
+        </article>
+        <article class="panel">
+          <h4 style="margin:0 0 16px;font-family:Jost,sans-serif;font-weight:400;font-size:20px;letter-spacing:.03em">Achievement GitHub</h4>
+          <div class="ghachgrid">
+            <div class="ghach"><div class="medal"><span>Pull Shark ×2</span></div><h4>Pull Shark ×2</h4><p>Badge resmi GitHub untuk pull request yang merged, tingkat bronze.</p></div>
+            <div class="ghach"><div class="medal"><span>ARTEX</span></div><h4>Contributor ARTEX</h4><p>Kontributor upstream BaaRai/ARTEX: <b>6 PR merged</b>, <b>7 PR open</b>.</p></div>
+          </div>
+          <div class="cta" style="margin-top:18px"><a class="btn primary" href="https://github.com/DSKPutra" target="_blank" rel="noopener">Profil GitHub @DSKPutra ↗</a></div>
+        </article>
       </div>
       <div class="grid" id="repoGrid"></div>
       <article class="panel" style="margin-top:18px">
