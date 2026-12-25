@@ -261,6 +261,36 @@ h1{line-height:1.06}h2{line-height:1.1}
 .ghach p{color:var(--muted);font-size:13px;margin:0}
 @media(max-width:900px){.ghstats{grid-template-columns:repeat(2,1fr)}.ghdash{grid-template-columns:1fr}}
 @media(max-width:620px){.ghachgrid{grid-template-columns:1fr}.ghdonutwrap{flex-direction:column;align-items:flex-start}}
+
+/* Statistik chart */
+.chartgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.chartcard h3{font-size:21px;margin:0 0 4px}
+.chartcard .cap{color:var(--muted);font-size:13px;margin:0 0 18px}
+.barrow{margin:0 0 11px}
+.barrow label{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-bottom:5px}
+.barrow label b{color:var(--text);font-family:"JetBrains Mono",monospace;font-weight:500;white-space:nowrap}
+.btrack{height:11px;border:1px solid var(--line);background:rgba(244,244,242,.04);overflow:hidden;border-radius:2px}
+.bfill{height:100%;background:linear-gradient(90deg,#0B5A18,#21D138)}
+.bfill.alt{background:linear-gradient(90deg,#5b625c,#F4F4F2)}
+.bfill.gold{background:linear-gradient(90deg,#8a6d1f,#e8c766)}
+.bfill.cyan{background:linear-gradient(90deg,#0e5a6e,#35c7e8)}
+.colchart{display:flex;align-items:flex-end;gap:14px;height:170px;padding-top:8px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+.col i{display:block;width:100%;max-width:54px;background:linear-gradient(180deg,#21D138,#0B5A18);border-radius:3px 3px 0 0}
+.col b{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:13px}
+.col span{font-size:12px;color:var(--muted)}
+.donutrow{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.donut{width:148px;height:148px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center}
+.donut i{width:94px;height:94px;border-radius:50%;background:var(--panel);display:grid;place-items:center;text-align:center;font-style:normal;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.35;padding:6px}
+.dlegend{color:var(--muted);font-size:13.5px;line-height:2.05}
+.dlegend b{color:var(--text)}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+.kpistrip{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:22px}
+.kpi{border:1px solid var(--line);border-radius:4px;padding:16px;background:rgba(244,244,242,.03);text-align:center}
+.kpi strong{display:block;font-family:Jost,sans-serif;font-size:30px;font-weight:500;line-height:1.1}
+.kpi span{font-size:12px;color:var(--muted)}
+@media(max-width:900px){.chartgrid{grid-template-columns:1fr}.kpistrip{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.kpistrip{grid-template-columns:repeat(2,1fr)}.colchart{gap:8px}}
 </style>
 </head>
 <body>
@@ -275,7 +305,7 @@ h1{line-height:1.06}h2{line-height:1.1}
       <span>PutraTalks<small>Dea Saka Kurnia Putra</small></span>
     </a>
     <nav class="navlinks" aria-label="Navigasi utama">
-      <a href="#karya">Karya Live</a><a href="#skills-ai">Skills Muse &amp; Muse</a><a href="#sertifikasi">Sertifikasi</a><a href="#media">Media &amp; Speakership</a><a href="#youtube">YouTube</a><a href="#github">GitHub</a><a href="#speakership-lengkap">Speakership Lengkap</a><a href="#profil">Profil &amp; CV</a><a href="#tentang">Tentang</a>
+      <a href="#statistik">Statistik</a><a href="#karya">Karya Live</a><a href="#skills-ai">Skills Muse &amp; Muse</a><a href="#sertifikasi">Sertifikasi</a><a href="#media">Media &amp; Speakership</a><a href="#youtube">YouTube</a><a href="#github">GitHub</a><a href="#speakership-lengkap">Speakership Lengkap</a><a href="#profil">Profil &amp; CV</a><a href="#tentang">Tentang</a>
     </nav>
   </div>
 </header>
@@ -307,6 +337,90 @@ h1{line-height:1.06}h2{line-height:1.1}
       </div>
     </div>
   </div>
+
+
+  <section id="statistik">
+    <div class="wrap">
+      <div class="sectionhead">
+        <div>
+          <h2>Statistik <span class="grad">dalam Chart</span></h2>
+          <p class="sub">Semua angka di bawah diambil dari data yang tampil di halaman ini — karya live, katalog skill, speakership tercatat, pelatihan &amp; sertifikasi, badge, media, dan GitHub snapshot 25 Desember 2026.</p>
+        </div>
+      </div>
+      <div class="kpistrip" aria-label="Angka kunci portofolio">
+        <div class="kpi"><strong>32</strong><span>karya live</span></div>
+        <div class="kpi"><strong>3.399</strong><span>skill terkurasi</span></div>
+        <div class="kpi"><strong>107</strong><span>speakership tercatat</span></div>
+        <div class="kpi"><strong>142</strong><span>pelatihan &amp; sertifikasi</span></div>
+        <div class="kpi"><strong>52</strong><span>repo GitHub publik</span></div>
+        <div class="kpi"><strong>24</strong><span>video YouTube</span></div>
+      </div>
+      <div class="chartgrid">
+        <article class="panel chartcard">
+          <h3>Karya Live per Kategori</h3>
+          <p class="cap">32 karya ter-deploy, dikelompokkan sesuai filter kategori di atas.</p>
+          <div class="barrow"><label><span>Finance &amp; Crypto</span><b>12</b></label><div class="btrack"><div class="bfill " style="width:100.0%"></div></div></div><div class="barrow"><label><span>AI &amp; Data</span><b>7</b></label><div class="btrack"><div class="bfill " style="width:58.3%"></div></div></div><div class="barrow"><label><span>Education &amp; Research</span><b>7</b></label><div class="btrack"><div class="bfill " style="width:58.3%"></div></div></div><div class="barrow"><label><span>Security</span><b>3</b></label><div class="btrack"><div class="bfill " style="width:25.0%"></div></div></div><div class="barrow"><label><span>Lainnya</span><b>3</b></label><div class="btrack"><div class="bfill " style="width:25.0%"></div></div></div>
+        </article>
+        <article class="panel chartcard">
+          <h3>Skill per Kategori</h3>
+          <p class="cap">3.399 skill katalog MuseSkill.id / priva-muse-skills dalam 13 kategori.</p>
+          <div class="barrow"><label><span>Coding &amp; DevOps</span><b>920</b></label><div class="btrack"><div class="bfill cyan" style="width:100.0%"></div></div></div><div class="barrow"><label><span>Design UI/UX</span><b>409</b></label><div class="btrack"><div class="bfill cyan" style="width:44.5%"></div></div></div><div class="barrow"><label><span>Lainnya</span><b>328</b></label><div class="btrack"><div class="bfill cyan" style="width:35.7%"></div></div></div><div class="barrow"><label><span>Data &amp; Research</span><b>322</b></label><div class="btrack"><div class="bfill cyan" style="width:35.0%"></div></div></div><div class="barrow"><label><span>AI Agents</span><b>285</b></label><div class="btrack"><div class="bfill cyan" style="width:31.0%"></div></div></div><div class="barrow"><label><span>Productivity &amp; Office</span><b>228</b></label><div class="btrack"><div class="bfill cyan" style="width:24.8%"></div></div></div><div class="barrow"><label><span>Business &amp; Finance</span><b>199</b></label><div class="btrack"><div class="bfill cyan" style="width:21.6%"></div></div></div><div class="barrow"><label><span>Media Creative</span><b>196</b></label><div class="btrack"><div class="bfill cyan" style="width:21.3%"></div></div></div><div class="barrow"><label><span>Marketing &amp; Content</span><b>189</b></label><div class="btrack"><div class="bfill cyan" style="width:20.5%"></div></div></div><div class="barrow"><label><span>Security &amp; Privacy</span><b>130</b></label><div class="btrack"><div class="bfill cyan" style="width:14.1%"></div></div></div><div class="barrow"><label><span>Language &amp; Writing</span><b>107</b></label><div class="btrack"><div class="bfill cyan" style="width:11.6%"></div></div></div><div class="barrow"><label><span>Education</span><b>49</b></label><div class="btrack"><div class="bfill cyan" style="width:5.3%"></div></div></div><div class="barrow"><label><span>Health &amp; Lifestyle</span><b>37</b></label><div class="btrack"><div class="bfill cyan" style="width:4.0%"></div></div></div>
+        </article>
+        <article class="panel chartcard">
+          <h3>Speakership per Tahun</h3>
+          <p class="cap">107 speakership tercatat detail, 2022–2026. Di luar daftar ini total panggung 120++ international events.</p>
+          <div class="colchart"><div class="col"><b>1</b><i style="height:3px"></i><span>2022</span></div><div class="col"><b>14</b><i style="height:42px"></i><span>2023</span></div><div class="col"><b>39</b><i style="height:118px"></i><span>2024</span></div><div class="col"><b>38</b><i style="height:115px"></i><span>2025</span></div><div class="col"><b>15</b><i style="height:45px"></i><span>2026</span></div></div>
+        </article>
+        <article class="panel chartcard">
+          <h3>Pelatihan &amp; Sertifikasi per Tahun</h3>
+          <p class="cap">142 pelatihan dan sertifikasi tercatat di CV, 2021–2025.</p>
+          <div class="colchart"><div class="col"><b>70</b><i style="height:118px"></i><span>2021</span></div><div class="col"><b>10</b><i style="height:17px"></i><span>2022</span></div><div class="col"><b>40</b><i style="height:67px"></i><span>2023</span></div><div class="col"><b>19</b><i style="height:32px"></i><span>2024</span></div><div class="col"><b>3</b><i style="height:5px"></i><span>2025</span></div></div>
+        </article>
+        <article class="panel chartcard">
+          <h3>Course vs Certification</h3>
+          <p class="cap">Komposisi 142 pelatihan &amp; sertifikasi: 111 course dan 31 certification.</p>
+          <div class="donutrow">
+            <div class="donut" role="img" aria-label="111 course dan 31 certification" style="background:conic-gradient(#21D138 0 78.2%,#e8c766 78.2% 100%)"><i>142<br>total</i></div>
+            <div class="dlegend"><span class="sw" style="background:#21D138"></span><b>111 course</b> · 78,2%<br><span class="sw" style="background:#e8c766"></span><b>31 certification</b> · 21,8%<br>Termasuk 17 sertifikasi profesional.</div>
+          </div>
+        </article>
+        <article class="panel chartcard">
+          <h3>Speakership Bertautan</h3>
+          <p class="cap">Dari 107 speakership tercatat, 46 bertautan ke halaman event, liputan, atau postingan terkait.</p>
+          <div class="donutrow">
+            <div class="donut" role="img" aria-label="46 speakership bertautan dan 61 tautan belum ditemukan" style="background:conic-gradient(#35c7e8 0 43%,rgba(244,244,242,.18) 43% 100%)"><i>107<br>speakership</i></div>
+            <div class="dlegend"><span class="sw" style="background:#35c7e8"></span><b>46 bertautan</b> · 43,0%<br><span class="sw" style="background:rgba(244,244,242,.35)"></span><b>61 tautan belum ditemukan</b> · 57,0%</div>
+          </div>
+        </article>
+        <article class="panel chartcard">
+          <h3>Badge Sertifikasi per Penerbit</h3>
+          <p class="cap">36 badge Hall of Fame, dikelompokkan per penerbit.</p>
+          <div class="barrow"><label><span>HubSpot Academy</span><b>12</b></label><div class="btrack"><div class="bfill gold" style="width:100.0%"></div></div></div><div class="barrow"><label><span>SkillFront</span><b>8</b></label><div class="btrack"><div class="bfill gold" style="width:66.7%"></div></div></div><div class="barrow"><label><span>CertiProf</span><b>8</b></label><div class="btrack"><div class="bfill gold" style="width:66.7%"></div></div></div><div class="barrow"><label><span>EU Cyber Academy</span><b>2</b></label><div class="btrack"><div class="bfill gold" style="width:16.7%"></div></div></div><div class="barrow"><label><span>Lainnya</span><b>6</b></label><div class="btrack"><div class="bfill gold" style="width:50.0%"></div></div></div>
+        </article>
+        <article class="panel chartcard">
+          <h3>Media &amp; Konten</h3>
+          <p class="cap">Jejak pemberitaan, social media, speakership pilihan, dan galeri YouTube di halaman ini.</p>
+          <div class="barrow"><label><span>Pemberitaan &amp; profil</span><b>23</b></label><div class="btrack"><div class="bfill alt" style="width:95.8%"></div></div></div><div class="barrow"><label><span>Video YouTube</span><b>24</b></label><div class="btrack"><div class="bfill alt" style="width:100.0%"></div></div></div><div class="barrow"><label><span>Speakership pilihan bertautan</span><b>22</b></label><div class="btrack"><div class="bfill alt" style="width:91.7%"></div></div></div><div class="barrow"><label><span>Penyebutan social media</span><b>12</b></label><div class="btrack"><div class="bfill alt" style="width:50.0%"></div></div></div>
+        </article>
+        <article class="panel chartcard">
+          <h3>GitHub: Pull Request</h3>
+          <p class="cap">Snapshot 25 Desember 2026, repository private tidak ditampilkan.</p>
+          <div class="donutrow">
+            <div class="donut" role="img" aria-label="41 pull request merged dan 8 open" style="background:conic-gradient(#21D138 0 83.7%,rgba(244,244,242,.18) 83.7% 100%)"><i>49<br>PR</i></div>
+            <div class="dlegend"><span class="sw" style="background:#21D138"></span><b>41 merged</b> · 83,7%<br><span class="sw" style="background:rgba(244,244,242,.35)"></span><b>8 open</b> · 16,3%<br>440 commit terhitung, 135 di antaranya pada 25 Desember 2026.</div>
+          </div>
+        </article>
+        <article class="panel chartcard">
+          <h3>GitHub: Kontribusi ARTEX</h3>
+          <p class="cap">Pull request ke upstream BaaRai/ARTEX sebagai Contributor.</p>
+          <div class="donutrow">
+            <div class="donut" role="img" aria-label="6 pull request ARTEX merged dan 7 open" style="background:conic-gradient(#e8c766 0 46.2%,rgba(244,244,242,.18) 46.2% 100%)"><i>13<br>PR ARTEX</i></div>
+            <div class="dlegend"><span class="sw" style="background:#e8c766"></span><b>6 merged</b> · 46,2%<br><span class="sw" style="background:rgba(244,244,242,.35)"></span><b>7 open</b> · 53,8%<br>Ditambah achievement Pull Shark ×2.</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section id="karya">
     <div class="wrap">
