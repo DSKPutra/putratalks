@@ -378,6 +378,7 @@ h1{line-height:1.06}h2{line-height:1.1}
         <a class="btn primary" href="#karya">Jelajahi karya live ↓</a>
         <a class="btn" href="https://github.com/DSKPutra" target="_blank" rel="noopener">GitHub @DSKPutra ↗</a>
         <a class="btn primary" href="https://wa.me/628566700000" target="_blank" rel="noopener" aria-label="Connect via WhatsApp">Connect ↗</a>
+        <button class="btn" type="button" data-export-pdf>Export PDF CV</button>
       </div>
       <div class="stats" aria-label="Statistik portofolio">
         <div class="stat"><strong>31</strong><span>project di Vercel</span></div>
@@ -942,6 +943,8 @@ h1{line-height:1.06}h2{line-height:1.1}
       <div class="sectionhead"><div>
         <h2>Profil, Pengalaman &amp; <span class="grad">Pendidikan</span></h2>
         <p class="sub">Data lengkap dari CV Dea Saka Kurnia Putra — crypto asset analyst &amp; blockchain forensics specialist.</p>
+        <p style="margin-top:14px"><button class="btn primary" type="button" data-export-pdf>Export PDF CV &amp; Portofolio</button></p>
+        <p class="sub" style="margin-top:10px">Unduhan PDF wajib login Google + nama lengkap asli, dan ber-watermark email pengunduh di setiap halaman.</p>
       </div></div>
       <div class="about">
         <article class="panel">
@@ -1457,6 +1460,9 @@ document.querySelectorAll("[data-cvfilter]").forEach(function(input){
       return s;
     }catch(e){ return null; }
   }
+  window.__deaGoogleSession = loadSession;
+  window.addEventListener("dea-google-login", function(e){ if (e.detail) renderUser(e.detail); });
+  window.addEventListener("dea-google-logout", function(){ render(); });
   function renderUser(s){
     box.innerHTML = '<span style="' + pill + ';cursor:default">'
       + (s.picture ? '<img src="' + esc(s.picture) + '" alt="" width="22" height="22" style="border-radius:50%;display:block" referrerpolicy="no-referrer">' : '')
@@ -1466,6 +1472,7 @@ document.querySelectorAll("[data-cvfilter]").forEach(function(input){
       localStorage.removeItem(STORAGE_KEY);
       if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect();
       render();
+      window.dispatchEvent(new CustomEvent("dea-google-logout"));
     };
   }
   function renderPlaceholder(){
@@ -1486,6 +1493,7 @@ document.querySelectorAll("[data-cvfilter]").forEach(function(input){
       var s = {name:p.name||"", email:p.email||"", picture:p.picture||"", exp:p.exp||0};
       localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
       renderUser(s);
+      window.dispatchEvent(new CustomEvent("dea-google-login",{detail:s}));
     }catch(e){ render(); }
   }
   function renderGis(tries){
@@ -1509,5 +1517,317 @@ document.querySelectorAll("[data-cvfilter]").forEach(function(input){
 })();
 </script>
 <!-- /GOOGLE-LOGIN-DEA -->
+<!-- EXPORT-PDF-DEA: Export PDF CV + portofolio, wajib login Google + nama lengkap, watermark email/nama/tanggal di setiap halaman. -->
+<style>
+[data-export-pdf]{cursor:pointer;font:inherit}
+#export-pdf-dea{position:fixed;inset:0;z-index:2147483100;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(3,6,18,.78);backdrop-filter:blur(8px);font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#export-pdf-dea.open{display:flex}
+#export-pdf-dea .box{width:min(520px,100%);max-height:92svh;overflow:auto;background:#0b1026;color:#f4f7ff;border:1px solid rgba(164,190,255,.28);border-radius:20px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+#export-pdf-dea h2{margin:0 0 8px;font-size:24px;line-height:1.2}
+#export-pdf-dea p{color:#aab6d8;font-size:14px;line-height:1.6;margin:8px 0}
+#export-pdf-dea label{display:block;font-size:13px;font-weight:800;letter-spacing:.04em;margin:18px 0 7px}
+#export-pdf-dea input[type=text]{width:100%;box-sizing:border-box;background:rgba(255,255,255,.06);border:1px solid rgba(164,190,255,.35);border-radius:12px;color:#fff;padding:13px 14px;font:inherit;font-size:15px}
+#export-pdf-dea input[type=text]:focus{outline:2px solid #21D138;outline-offset:1px}
+#export-pdf-dea .who{display:flex;gap:10px;align-items:center;background:rgba(33,209,56,.09);border:1px solid rgba(33,209,56,.35);border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.45}
+#export-pdf-dea .who img{width:30px;height:30px;border-radius:50%}
+#export-pdf-dea .agree{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#cfd8f5;line-height:1.55;margin-top:16px;cursor:pointer}
+#export-pdf-dea .agree input{margin-top:3px;width:17px;height:17px;accent-color:#21D138;flex:none}
+#export-pdf-dea .err{display:none;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.45);color:#fecaca;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.55;margin-top:14px}
+#export-pdf-dea .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+#export-pdf-dea .row .btn{flex:1;justify-content:center;cursor:pointer;font:inherit}
+#export-pdf-dea .row .btn[disabled]{opacity:.55;cursor:wait;transform:none}
+#export-pdf-dea .fine{font-size:12px;color:#8b97bd}
+#export-pdf-dea .gis{display:flex;justify-content:center;margin:16px 0 4px;min-height:44px}
+</style>
+<div id="export-pdf-dea" role="dialog" aria-modal="true" aria-labelledby="export-pdf-dea-title" aria-hidden="true">
+  <div class="box">
+    <h2 id="export-pdf-dea-title">Export PDF CV &amp; Portofolio</h2>
+    <p>Untuk mencegah penyalahgunaan, unduhan hanya bisa dilakukan setelah <b>login Google</b> dan mengisi <b>nama lengkap asli</b> (bukan nama samaran). Setiap halaman PDF diberi watermark berisi nama, email akun Google yang login, dan tanggal unduh.</p>
+    <div id="export-pdf-dea-login">
+      <p><b>Langkah 1 — Login Google dulu.</b> Tanpa login, tombol unduh tidak aktif.</p>
+      <div class="gis" id="export-pdf-dea-gis"></div>
+      <p class="fine">Bisa juga memakai tombol Login Google di kanan atas halaman.</p>
+    </div>
+    <div id="export-pdf-dea-form" style="display:none">
+      <div class="who" id="export-pdf-dea-who"></div>
+      <label for="export-pdf-dea-name">Langkah 2 — Nama lengkap asli (sesuai akun Google)</label>
+      <input type="text" id="export-pdf-dea-name" autocomplete="name" placeholder="Contoh: Budi Santoso Wijaya" maxlength="80">
+      <label class="agree"><input type="checkbox" id="export-pdf-dea-agree"><span>Saya menyatakan nama di atas adalah nama lengkap asli saya, dan dokumen ini hanya untuk keperluan evaluasi/profesional. Saya tidak akan menyebarluaskan, mengubah watermark, atau menyalahgunakannya.</span></label>
+    </div>
+    <div class="err" id="export-pdf-dea-err" role="alert"></div>
+    <div class="row">
+      <button type="button" class="btn" id="export-pdf-dea-cancel">Batal</button>
+      <button type="button" class="btn primary" id="export-pdf-dea-download" disabled>Unduh PDF ber-watermark</button>
+    </div>
+    <p class="fine">Watermark bersifat penanda asal unduhan (traceability), bukan enkripsi/DRM. Sesi login tersimpan lokal di peramban ini; lihat <a href="privacy.html" style="color:#21D138">kebijakan privasi</a>.</p>
+  </div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var CLIENT_ID = "763932484332-ie3j25efmqeel25b08fem15o6gdnfjd9.apps.googleusercontent.com";
+  var STORAGE_KEY = "google-login-dea-putratalks";
+  var modal = document.getElementById("export-pdf-dea");
+  if (!modal) return;
+  var loginBox = document.getElementById("export-pdf-dea-login");
+  var formBox = document.getElementById("export-pdf-dea-form");
+  var whoBox = document.getElementById("export-pdf-dea-who");
+  var nameInput = document.getElementById("export-pdf-dea-name");
+  var agree = document.getElementById("export-pdf-dea-agree");
+  var errBox = document.getElementById("export-pdf-dea-err");
+  var downloadBtn = document.getElementById("export-pdf-dea-download");
+  var gisRendered = false;
+
+  function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function session(){
+    try{
+      var s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (!s || !s.email) return null;
+      if (s.exp && Date.now() >= s.exp * 1000){ localStorage.removeItem(STORAGE_KEY); return null; }
+      return s;
+    }catch(e){ return null; }
+  }
+  function showError(msg){
+    errBox.textContent = msg || "";
+    errBox.style.display = msg ? "block" : "none";
+  }
+  function tokens(name){
+    return String(name||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+      .replace(/[^a-z\s'-]/g," ").split(/\s+/).filter(function(t){return t.length>=2;});
+  }
+  var BANNED = ["anon","anonymous","anonym","test","testing","nama","samaran","user","pengguna","guest","tamu","xxx","qwerty","asdf","admin","root","contoh","example","dummy","fake","palsu","unknown","tanpanama"];
+  function validateName(fullName, googleName){
+    var t = tokens(fullName);
+    if (t.length < 2) return "Isi nama lengkap asli minimal dua kata, bukan nama samaran atau singkatan.";
+    if (t.join(" ").length < 6) return "Nama lengkap terlalu pendek. Isi nama lengkap asli Anda.";
+    for (var i=0;i<t.length;i++){ if (BANNED.indexOf(t[i]) > -1) return "Nama samaran tidak diperbolehkan. Isi nama lengkap asli sesuai akun Google Anda."; }
+    var g = tokens(googleName);
+    if (g.length){
+      var shared = t.filter(function(x){return g.indexOf(x) > -1;}).length;
+      var need = Math.min(2, g.length);
+      if (shared < need) return "Nama lengkap harus sesuai dengan nama akun Google yang login (" + googleName + "). Nama samaran tidak diperbolehkan.";
+    }
+    return "";
+  }
+  function refresh(){
+    var s = session();
+    showError("");
+    if (!s){
+      loginBox.style.display = "";
+      formBox.style.display = "none";
+      downloadBtn.disabled = true;
+      renderGis(0);
+      return;
+    }
+    loginBox.style.display = "none";
+    formBox.style.display = "";
+    whoBox.innerHTML = (s.picture ? '<img src="'+esc(s.picture)+'" alt="" referrerpolicy="no-referrer">' : "")
+      + "<span>Login sebagai <b>"+esc(s.name||"")+"</b><br>"+esc(s.email)+"<br>Watermark PDF memakai email ini.</span>";
+    if (!nameInput.value && s.name) nameInput.value = s.name;
+    downloadBtn.disabled = false;
+  }
+  function onCredential(resp){
+    try{
+      var part = String(resp.credential || "").split(".")[1];
+      var json = decodeURIComponent(atob(part.replace(/-/g,"+").replace(/_/g,"/")).split("").map(function(c){return "%"+("00"+c.charCodeAt(0).toString(16)).slice(-2);}).join(""));
+      var p = JSON.parse(json);
+      var s = {name:p.name||"", email:p.email||"", picture:p.picture||"", exp:p.exp||0};
+      if (!s.email) throw new Error("email kosong");
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+      window.dispatchEvent(new CustomEvent("dea-google-login",{detail:s}));
+      refresh();
+      nameInput.focus();
+    }catch(e){ showError("Login Google gagal dibaca. Coba login lagi."); }
+  }
+  function renderGis(tries){
+    if (gisRendered) return;
+    var target = document.getElementById("export-pdf-dea-gis");
+    if (window.google && google.accounts && google.accounts.id){
+      google.accounts.id.initialize({client_id: CLIENT_ID, callback: onCredential});
+      target.innerHTML = "";
+      google.accounts.id.renderButton(target, {type:"standard", theme:"filled_black", shape:"pill", text:"signin_with", size:"large", width:300});
+      gisRendered = true;
+    } else if (tries < 50){
+      setTimeout(function(){ renderGis(tries+1); }, 200);
+    } else {
+      target.innerHTML = "<p class='fine'>Tombol login belum termuat. Gunakan tombol Login Google di kanan atas, lalu buka lagi Export PDF.</p>";
+    }
+  }
+  function openModal(){
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden","false");
+    refresh();
+    var s = session();
+    if (s) nameInput.focus();
+  }
+  function closeModal(){
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden","true");
+  }
+  document.querySelectorAll("[data-export-pdf]").forEach(function(b){ b.addEventListener("click", openModal); });
+  document.getElementById("export-pdf-dea-cancel").addEventListener("click", closeModal);
+  modal.addEventListener("click", function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+  window.addEventListener("dea-google-login", function(){ if (modal.classList.contains("open")) refresh(); });
+  window.addEventListener("dea-google-logout", function(){ if (modal.classList.contains("open")) refresh(); });
+
+  function cleanText(el){
+    if (!el) return [];
+    var clone = el.cloneNode(true);
+    clone.querySelectorAll("script,style,button,input,select,textarea,svg,img,iframe,.filters,.more").forEach(function(n){ n.remove(); });
+    clone.querySelectorAll("br").forEach(function(n){ n.replaceWith("\n"); });
+    clone.querySelectorAll("h2,h3,h4,p,li,.cvrow,.stat,.card,article,details,summary,tr").forEach(function(n){ n.appendChild(document.createTextNode("\n")); });
+    return clone.textContent.split("\n").map(function(x){return x.replace(/\s+/g," ").trim();})
+      .filter(function(x,i,a){ return x && x !== a[i-1]; });
+  }
+  function worksLines(){
+    var lines = [];
+    document.querySelectorAll("script").forEach(function(sc){
+      var m = sc.textContent.match(/const WORKS=\[([\s\S]*?)\n\];/);
+      if (!m) return;
+      var re = /\["([^"]+)","([^"]+)","([^"]+)","([^"]*)"\]/g, r;
+      while ((r = re.exec(m[1])) !== null) lines.push(r[1] + " — " + r[3] + " — https://" + r[2] + (r[4] ? ". " + r[4] : ""));
+    });
+    return lines;
+  }
+  function loadJsPdf(){
+    return new Promise(function(resolve, reject){
+      if (window.jspdf && window.jspdf.jsPDF) return resolve(window.jspdf.jsPDF);
+      var sc = document.createElement("script");
+      sc.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+      sc.onload = function(){ (window.jspdf && window.jspdf.jsPDF) ? resolve(window.jspdf.jsPDF) : reject(new Error("jsPDF tidak tersedia")); };
+      sc.onerror = function(){ reject(new Error("Gagal memuat pembuat PDF. Periksa koneksi lalu coba lagi.")); };
+      document.head.appendChild(sc);
+    });
+  }
+  function buildPdf(jsPDF, s, fullName){
+    var now = new Date();
+    var tanggal = now.toLocaleString("id-ID",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",timeZoneName:"short"});
+    var doc = new jsPDF({unit:"pt", format:"a4"});
+    var W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+    var M = 48, y = M;
+    doc.setProperties({
+      title: "CV dan Portofolio Dea Saka Kurnia Putra",
+      author: "Dea Saka Kurnia Putra",
+      subject: "Diunduh oleh " + fullName + " <" + s.email + "> pada " + tanggal + " dari putratalks.vercel.app",
+      keywords: "CV, portofolio, PutraTalks, watermark, " + s.email,
+      creator: "PutraTalks Export PDF"
+    });
+    function ensure(space){ if (y + space > H - M - 18){ doc.addPage(); y = M; } }
+    function write(text, size, style, color, gap){
+      doc.setFont("helvetica", style || "normal");
+      doc.setFontSize(size || 10.5);
+      doc.setTextColor(color || "#1f2937");
+      var safe = String(text).replace(/\u2197/g,"").replace(/\u2192/g,"->").replace(/\u2713/g,"[v]").replace(/[^\x00-\xFF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026]/g,"");
+      var wrapped = doc.splitTextToSize(safe, W - M*2);
+      wrapped.forEach(function(line){
+        ensure((size||10.5) * 1.45);
+        doc.text(line, M, y);
+        y += (size||10.5) * 1.45;
+      });
+      y += (gap == null ? 4 : gap);
+    }
+    function heading(text){
+      ensure(46); y += 10;
+      doc.setDrawColor(33,209,56); doc.setLineWidth(2.2);
+      doc.line(M, y - 13, M + 34, y - 13);
+      write(text, 16, "bold", "#0b1026", 8);
+    }
+    // Sampul / identitas
+    doc.setFillColor(11,16,38); doc.rect(0, 0, W, 168, "F");
+    doc.setTextColor("#21D138"); doc.setFont("helvetica","bold"); doc.setFontSize(11);
+    doc.text("PUTRATALKS  •  CV & PORTOFOLIO", M, 52);
+    doc.setTextColor("#ffffff"); doc.setFontSize(27);
+    doc.text("Dea Saka Kurnia Putra, S.Tr.MP", M, 88);
+    doc.setFont("helvetica","normal"); doc.setFontSize(12.5); doc.setTextColor("#cfd8f5");
+    doc.text(doc.splitTextToSize("Cyber Security • Sharia Finance • Artificial Intelligence • Blockchain", W - M*2), M, 114);
+    doc.setFontSize(10.5);
+    doc.text("putratalks.vercel.app  •  github.com/DSKPutra  •  linkedin.com/in/deasakakurniaputra", M, 142);
+    y = 198;
+    write("Dokumen ini diekspor dari web portofolio PutraTalks atas permintaan " + fullName + " (" + s.email + ") pada " + tanggal + ". Setiap halaman ber-watermark nama, email, dan tanggal unduh untuk mencegah penyalahgunaan.", 10, "italic", "#475569", 10);
+    write("Ringkasan: 32 karya live, 62 repository GitHub (52 publik), 107 speakership tercatat, 142 pelatihan & sertifikasi (31 certification, 111 course, termasuk 17 sertifikasi profesional), 24 video YouTube, speaker at 120++ international events on cybersecurity & Web3.", 10.5, "normal", "#1f2937", 8);
+
+    var sections = [
+      ["Profil, Pengalaman & Pendidikan", "profil"],
+      ["Sertifikasi", "sertifikasi"],
+      ["Statistik", "statistik"],
+      ["Skills Muse & Muse", "skills-ai"],
+      ["Media & Speakership", "media"],
+      ["GitHub & Achievement", "github"],
+      ["Pelatihan & Sertifikasi Lengkap", "pelatihan"],
+      ["Speakership Lengkap", "speakership-lengkap"],
+      ["Tentang Saya", "tentang"]
+    ];
+    // Karya live ditaruh setelah profil agar portofolio menonjol.
+    heading("Karya Live");
+    var works = worksLines();
+    if (works.length) works.forEach(function(l){ write("•  " + l, 10, "normal", "#1f2937", 3); });
+    else cleanText(document.getElementById("karya")).forEach(function(l){ write(l, 10, "normal", "#1f2937", 3); });
+
+    sections.forEach(function(pair){
+      var el = document.getElementById(pair[1]);
+      if (!el) return;
+      var lines = cleanText(el);
+      if (lines.length && lines[0].toLowerCase().indexOf(pair[0].split(" ")[0].toLowerCase()) > -1) lines.shift();
+      heading(pair[0]);
+      lines.forEach(function(l){
+        var isSub = l.length < 72 && /^(Profil|Pendidikan|Publikasi|Pengalaman|Hall of Fame|Detail|Capaian|Statistik|Dashboard|Achievement)/.test(l);
+        write(l, isSub ? 12 : 10, isSub ? "bold" : "normal", isSub ? "#0b1026" : "#1f2937", 3);
+      });
+    });
+
+    heading("Kontak & Tautan");
+    ["Web portofolio: https://putratalks.vercel.app/",
+     "GitHub: https://github.com/DSKPutra",
+     "LinkedIn: https://www.linkedin.com/in/deasakakurniaputra/",
+     "MuseSkill.id: https://museskill-id.vercel.app/",
+     "ClaudeSkill.id: https://claudeskill-id.vercel.app/",
+     "© Dea Saka Kurnia Putra. Dilarang menyalin, mendistribusikan, memodifikasi, dan melakukan Reverse Engineering tanpa izin tertulis."
+    ].forEach(function(l){ write(l, 10.5, "normal", "#1f2937", 4); });
+
+    // Watermark + footer di SEMUA halaman.
+    var total = doc.getNumberOfPages();
+    var wm = fullName + "  •  " + s.email + "  •  " + tanggal;
+    for (var p = 1; p <= total; p++){
+      doc.setPage(p);
+      try{ doc.setGState(new doc.GState({opacity:0.13})); }catch(e){}
+      doc.setFont("helvetica","bold"); doc.setFontSize(17); doc.setTextColor(71,85,105);
+      for (var row = -1; row < 7; row++){
+        doc.text(wm, W/2, 120 + row*130, {align:"center", angle:32});
+      }
+      try{ doc.setGState(new doc.GState({opacity:1})); }catch(e){}
+      doc.setFont("helvetica","normal"); doc.setFontSize(7.8); doc.setTextColor(100,116,139);
+      doc.text("Diunduh oleh " + fullName + " <" + s.email + "> • " + tanggal + " • putratalks.vercel.app", M, H - 26);
+      doc.text("Halaman " + p + " dari " + total, W - M, H - 26, {align:"right"});
+    }
+    doc.save("CV-Portofolio-Dea-Saka-Kurnia-Putra.pdf");
+  }
+  downloadBtn.addEventListener("click", function(){
+    // Cek ulang saat klik: sesi bisa kedaluwarsa/logout setelah modal dibuka.
+    var s = session();
+    if (!s){ refresh(); showError("Anda belum login Google. Login dulu untuk mengunduh PDF."); return; }
+    var fullName = nameInput.value.replace(/\s+/g," ").trim();
+    var problem = validateName(fullName, s.name);
+    if (problem){ showError(problem); nameInput.focus(); return; }
+    if (!agree.checked){ showError("Centang pernyataan nama asli dan penggunaan dokumen terlebih dahulu."); return; }
+    showError("");
+    downloadBtn.disabled = true;
+    downloadBtn.textContent = "Menyiapkan PDF ber-watermark…";
+    loadJsPdf().then(function(jsPDF){
+      var s2 = session();
+      if (!s2) throw new Error("Sesi login Google kedaluwarsa. Login lagi untuk mengunduh PDF.");
+      buildPdf(jsPDF, s2, fullName);
+      closeModal();
+    }).catch(function(e){
+      showError(e && e.message ? e.message : "Gagal membuat PDF. Coba lagi.");
+      refresh();
+    }).finally(function(){
+      downloadBtn.disabled = !session();
+      downloadBtn.textContent = "Unduh PDF ber-watermark";
+    });
+  });
+})();
+</script>
+<!-- /EXPORT-PDF-DEA -->
 </body>
 </html>
