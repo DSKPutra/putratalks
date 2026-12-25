@@ -275,9 +275,9 @@ h1{line-height:1.06}h2{line-height:1.1}
         <a class="btn primary" href="https://wa.me/628566700000" target="_blank" rel="noopener" aria-label="Connect via WhatsApp">Connect ↗</a>
       </div>
       <div class="stats" aria-label="Statistik portofolio">
-        <div class="stat"><strong>25</strong><span>project di Vercel</span></div>
+        <div class="stat"><strong>31</strong><span>project di Vercel</span></div>
         <div class="stat"><strong>62</strong><span>repository di GitHub</span></div>
-        <div class="stat"><strong>25</strong><span>karya live ditampilkan</span></div>
+        <div class="stat"><strong>32</strong><span>karya live ditampilkan</span></div>
         <div class="stat"><strong>142</strong><span>pelatihan &amp; sertifikasi</span></div>
       </div>
     </div>
@@ -305,9 +305,9 @@ h1{line-height:1.06}h2{line-height:1.1}
       <div class="sectionhead">
         <div>
           <h2>Skills <span class="grad">Muse &amp; Muse</span></h2>
-          <p class="sub">Koleksi skill agen AI terkurasi dalam format SKILL.md, dikelompokkan per kategori keilmuan dan pekerjaan. Aksesnya melalui MuseSkill.id dan repository priva-muse-skills.</p>
+          <p class="sub">Koleksi skill agen AI terkurasi dalam format SKILL.md, dikelompokkan per kategori keilmuan dan pekerjaan. Aksesnya melalui MuseSkill.id, ClaudeSkill.id, dan repository priva-muse-skills.</p>
         </div>
-        <a class="btn primary" href="https://museskill-id.vercel.app" target="_blank" rel="noopener">Buka MuseSkill.id ↗</a>
+        <a class="btn primary" href="https://museskill-id.vercel.app" target="_blank" rel="noopener">Buka MuseSkill.id ↗</a> <a class="btn" href="https://claudeskill-id.vercel.app" target="_blank" rel="noopener">Buka ClaudeSkill.id ↗</a>
       </div>
       <div class="about">
         <article class="panel">
@@ -317,7 +317,7 @@ h1{line-height:1.06}h2{line-height:1.1}
         </article>
         <article class="panel">
           <h3>Skills Muse</h3>
-          <p>Keahlian menyusun, mengkurasi, dan memakai skill untuk alur kerja Muse: instruksi terstruktur, playbook reusable, serta pemisahan file aman dari script, installer, dan self-update yang harus diperiksa dulu sebelum dijalankan. Koleksi yang sama tersedia melalui repository priva-muse-skills, dengan lisensi asal tiap skill tetap berlaku.</p>
+          <p>Keahlian menyusun, mengkurasi, dan memakai skill untuk alur kerja Muse: instruksi terstruktur, playbook reusable, serta pemisahan file aman dari script, installer, dan self-update yang harus diperiksa dulu sebelum dijalankan. Katalognya tampil di ClaudeSkill.id (3.405 skill) dan koleksi yang sama tersedia melalui repository priva-muse-skills, dengan lisensi asal tiap skill tetap berlaku.</p>
           <div class="skills"><span>Agent playbooks</span><span>Kurasi kategori</span><span>Keamanan skill</span><span>Workflow reusable</span></div>
         </article>
       </div>
@@ -954,10 +954,17 @@ h1{line-height:1.06}h2{line-height:1.1}
 "use strict";
 const CATEGORIES=["Semua","AI & Data","Finance & Crypto","Security","Education & Research","Lainnya"];
 const WORKS=[
-["Ventures Founder Club","ventures-founder-club.vercel.app","Finance & Crypto","Klub para investor: venture capital, angel investor, family office, dan corporate venture capital (CVC). Repo github.com/DSKPutra/ventures-founder-club."],
+["Ventures Founder Club","ventures-founder-club.vercel.app","Finance & Crypto","Klub para investor: venture capital, angel investor, family office, dan corporate venture capital (CVC). Dibangun oleh Dea Saka Kurnia Putra dan Muhammad Fauzan. Repo github.com/DSKPutra/ventures-founder-club."],
+["ClaudeSkill.id","claudeskill-id.vercel.app","AI & Data","Katalog 3.405 skill format SKILL.md untuk Claude, terkurasi per kategori. Wajib Star, Watch, dan Fork repo github.com/DSKPutra/claudeskill-id sebelum memakai skill-nya."],
+["Blockchain Credentials NFT","belajarblockchain.vercel.app","Education & Research","Sistem credential Web3 NFT soulbound ala LearnWeb3 untuk apresiasi belajar lintas BelajarBlockchain, Ebook, Forum, dan News: XP, level, klaim, dan verifikasi credential. Mint on-chain menyusul setelah kontrak resmi diterbitkan."],
+["Indonesia Blockchain News","indonesia-blockchain-news.vercel.app","Finance & Crypto","Media berita blockchain Indonesia: regulasi, pasar, teknologi, dan ekosistem, terintegrasi dengan jalur belajar dan credential NFT."],
+["Indonesia Blockchain Ebook","indonesia-blockchain-ebook.vercel.app","Education & Research","Perpustakaan ebook blockchain berbahasa Indonesia dengan bab yang bisa dibaca, jalur baca, dan credential apresiasi."],
+["Indonesia Blockchain Forum","indonesia-blockchain-forum.vercel.app","Education & Research","Forum diskusi blockchain Indonesia: ruang topik, agenda komunitas, dan kontribusi yang terhubung ke credential NFT."],
+["LiputanBlockchain","liputanblockchain.vercel.app","Finance & Crypto","Portal liputan event dan analisis blockchain Indonesia, terhubung dengan ekosistem BelajarBlockchain."],
+["Block3","block3-id.vercel.app","Finance & Crypto","Media dan insight Web3, AI, dan blockchain: one-stop Web3 enabling untuk bisnis dan organisasi."],
 ["MuseSkill.id","museskill-id.vercel.app","AI & Data","Katalog 3.399 skill agen AI terkurasi per kategori. Wajib Star, Watch, dan Fork repo github.com/DSKPutra/priva-muse-skills sebelum memakai skill-nya."],
-["ARTEX.id","artex-id.vercel.app","Security","Produk autonomous penetration testing console dengan dashboard, tutorial, dan login Google. Hanya untuk target milik sendiri atau berizin tertulis."],
-["BelajarBlockchain","belajarblockchain.com","Education & Research","Platform belajar blockchain berbahasa Indonesia dengan jalur belajar, simulator blockchain, glosarium, dan kuis."],
+["ARTEX.id","artex-id.vercel.app","Security","Produk autonomous penetration testing console dengan UI futuristik baru, dashboard ruang kerja, tutorial, dan login Google. Hanya untuk target milik sendiri atau berizin tertulis."],
+["BelajarBlockchain","belajarblockchain.vercel.app","Education & Research","Platform belajar blockchain berbahasa Indonesia dengan jalur belajar, simulator blockchain, glosarium, dan kuis."],
 ["Risetpedia","risetpedia.vercel.app","Education & Research","Pencari jurnal dan conference legit lintas keilmuan, lengkap dengan dashboard, sort, dan scanner anti-predator."],
 ["Cerita Umrah","ceritaumrah.vercel.app","Lainnya","Itinerary dan panduan Umrah: jadwal, checklist, i'tikaf per jam, oleh-oleh, serta panduan foto-video."],
 ["Pencatat","pencatat-id.vercel.app","Finance & Crypto","Aplikasi pencatat keuangan pribadi dan keluarga dengan dashboard, kategori, impor, dan ekspor."],
@@ -981,7 +988,7 @@ const WORKS=[
 ["StackStock","stackstock.vercel.app","Finance & Crypto","Produk eksplorasi saham dan penyusunan portofolio."]
 ];
 const REPOS=[
-["ventures-founder-club","Finance & Crypto"],["priva-muse-skills","AI & Data"],
+["ventures-founder-club","Finance & Crypto"],["claudeskill-id","AI & Data"],["indonesia-blockchain-news","Finance & Crypto"],["indonesia-blockchain-ebook","Education & Research"],["indonesia-blockchain-forum","Education & Research"],["liputanblockchain","Finance & Crypto"],["block3","Finance & Crypto"],["priva-muse-skills","AI & Data"],
 ["askfolio","AI & Data"],["finandex","Finance & Crypto"],["IDStats","AI & Data"],
 ["oci-money","Finance & Crypto"],["idxmap-id","AI & Data"],["rsattax","Finance & Crypto"],
 ["datanalysx","AI & Data"],["stackstock","Finance & Crypto"],["peedeepee","Lainnya"],
@@ -1187,5 +1194,79 @@ document.querySelectorAll("[data-cvfilter]").forEach(function(input){
   });
 });
 </script>
+
+<!-- GOOGLE-LOGIN-DEA: Login Google (Google Identity Services). Sesi lokal client-side saja di localStorage; BUKAN verifikasi server. Isi GOOGLE_CLIENT_ID di bawah untuk mengaktifkan. -->
+<div id="google-login-dea" style="position:fixed;top:14px;right:14px;z-index:2147483000;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"></div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+(function(){
+  "use strict";
+  var GOOGLE_CLIENT_ID = "GANTI_DENGAN_GOOGLE_CLIENT_ID";
+  var DOMAIN = "putratalks.vercel.app";
+  var STORAGE_KEY = "google-login-dea-putratalks";
+  var box = document.getElementById("google-login-dea");
+  if (!box) return;
+  var pill = "display:inline-flex;align-items:center;gap:8px;background:rgba(17,24,39,.92);color:#f9fafb;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);text-decoration:none";
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function loadSession(){
+    try{
+      var s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (!s) return null;
+      if (s.exp && Date.now() >= s.exp * 1000){ localStorage.removeItem(STORAGE_KEY); return null; }
+      return s;
+    }catch(e){ return null; }
+  }
+  function renderUser(s){
+    box.innerHTML = '<span style="' + pill + ';cursor:default">'
+      + (s.picture ? '<img src="' + esc(s.picture) + '" alt="" width="22" height="22" style="border-radius:50%;display:block" referrerpolicy="no-referrer">' : '')
+      + '<span>' + esc(s.name || s.email || "Pengguna") + '</span>'
+      + '<button type="button" id="google-login-dea-out" style="background:transparent;border:0;color:#fca5a5;font:inherit;font-weight:700;cursor:pointer;padding:0">Keluar</button></span>';
+    document.getElementById("google-login-dea-out").onclick = function(){
+      localStorage.removeItem(STORAGE_KEY);
+      if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect();
+      render();
+    };
+  }
+  function renderPlaceholder(){
+    box.innerHTML = '<button type="button" id="google-login-dea-btn" style="' + pill + '">Login Google</button>'
+      + '<div id="google-login-dea-msg" role="status" style="display:none;max-width:300px;margin-top:8px;background:rgba(17,24,39,.95);color:#f9fafb;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.5;box-shadow:0 4px 16px rgba(0,0,0,.25)"></div>';
+    document.getElementById("google-login-dea-btn").onclick = function(){
+      var m = document.getElementById("google-login-dea-msg");
+      m.textContent = "Login Google belum aktif di domain ini: Client ID OAuth untuk " + DOMAIN + " belum dikonfigurasi.";
+      m.style.display = m.style.display === "none" ? "block" : "none";
+    };
+  }
+  function onCredential(resp){
+    try{
+      var part = String(resp.credential || "").split(".")[1];
+      var json = decodeURIComponent(atob(part.replace(/-/g,"+").replace(/_/g,"/")).split("").map(function(c){return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);}).join(""));
+      var p = JSON.parse(json);
+      // Catatan: payload JWT hanya didecode di browser, tidak diverifikasi server.
+      var s = {name:p.name||"", email:p.email||"", picture:p.picture||"", exp:p.exp||0};
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+      renderUser(s);
+    }catch(e){ render(); }
+  }
+  function renderGis(tries){
+    if (window.google && google.accounts && google.accounts.id){
+      google.accounts.id.initialize({client_id: GOOGLE_CLIENT_ID, callback: onCredential});
+      box.innerHTML = "";
+      google.accounts.id.renderButton(box, {type:"standard", theme:"filled_black", shape:"pill", text:"signin_with", size:"medium"});
+    } else if (tries < 50){
+      setTimeout(function(){ renderGis(tries + 1); }, 200);
+    } else {
+      renderPlaceholder();
+    }
+  }
+  function render(){
+    var s = loadSession();
+    if (s){ renderUser(s); return; }
+    if (!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID === "GANTI_DENGAN_GOOGLE_CLIENT_ID"){ renderPlaceholder(); return; }
+    renderGis(0);
+  }
+  render();
+})();
+</script>
+<!-- /GOOGLE-LOGIN-DEA -->
 </body>
 </html>
