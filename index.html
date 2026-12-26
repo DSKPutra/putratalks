@@ -1507,6 +1507,9 @@ document.querySelectorAll("[data-cvfilter]").forEach(function(input){
 #export-pdf-dea label{display:block;font-size:13px;font-weight:800;letter-spacing:.04em;margin:18px 0 7px}
 #export-pdf-dea input[type=text]{width:100%;box-sizing:border-box;background:rgba(255,255,255,.06);border:1px solid rgba(164,190,255,.35);border-radius:12px;color:#fff;padding:13px 14px;font:inherit;font-size:15px}
 #export-pdf-dea input[type=text]:focus{outline:2px solid #21D138;outline-offset:1px}
+#export-pdf-dea input[type=text][readonly]{cursor:not-allowed;color:#cfd8f5;background:rgba(255,255,255,.03)}
+#export-pdf-dea input[type=text][readonly]:focus{outline:1px solid rgba(164,190,255,.35);outline-offset:0}
+#export-pdf-dea .locked{font-size:12.5px;color:#8b97bd;margin:7px 0 0}
 #export-pdf-dea .who{display:flex;gap:10px;align-items:center;background:rgba(33,209,56,.09);border:1px solid rgba(33,209,56,.35);border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.45}
 #export-pdf-dea .who img{width:30px;height:30px;border-radius:50%}
 #export-pdf-dea .agree{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#cfd8f5;line-height:1.55;margin-top:16px;cursor:pointer}
@@ -1521,7 +1524,7 @@ document.querySelectorAll("[data-cvfilter]").forEach(function(input){
 <div id="export-pdf-dea" role="dialog" aria-modal="true" aria-labelledby="export-pdf-dea-title" aria-hidden="true">
   <div class="box">
     <h2 id="export-pdf-dea-title">Export PDF CV &amp; Portofolio</h2>
-    <p>Untuk mencegah penyalahgunaan, unduhan hanya bisa dilakukan setelah <b>login Google</b> dan mengisi <b>nama lengkap asli</b> (bukan nama samaran). Setiap halaman PDF diberi watermark berisi nama, email akun Google yang login, dan tanggal unduh.</p>
+    <p>Untuk mencegah penyalahgunaan, unduhan hanya bisa dilakukan setelah <b>login Google</b>. Nama dan email pada watermark diambil langsung dari <b>akun Google yang login</b> dan <b>tidak bisa diedit</b> (bukan nama samaran). Setiap halaman PDF diberi watermark berisi nama, email akun Google yang login, dan tanggal unduh.</p>
     <div id="export-pdf-dea-login">
       <p><b>Langkah 1 — Login Google dulu.</b> Tanpa login, tombol unduh tidak aktif.</p>
       <div class="gis" id="export-pdf-dea-gis"></div>
@@ -1529,9 +1532,10 @@ document.querySelectorAll("[data-cvfilter]").forEach(function(input){
     </div>
     <div id="export-pdf-dea-form" style="display:none">
       <div class="who" id="export-pdf-dea-who"></div>
-      <label for="export-pdf-dea-name">Langkah 2 — Nama lengkap asli (sesuai akun Google)</label>
-      <input type="text" id="export-pdf-dea-name" autocomplete="name" placeholder="Contoh: Budi Santoso Wijaya" maxlength="80">
-      <label class="agree"><input type="checkbox" id="export-pdf-dea-agree"><span>Saya menyatakan nama di atas adalah nama lengkap asli saya, dan dokumen ini hanya untuk keperluan evaluasi/profesional. Saya tidak akan menyebarluaskan, mengubah watermark, atau menyalahgunakannya.</span></label>
+      <label for="export-pdf-dea-name">Langkah 2 — Nama &amp; email akun Google (terkunci, tidak bisa diedit)</label>
+      <input type="text" id="export-pdf-dea-name" readonly aria-readonly="true" tabindex="-1" autocomplete="off">
+      <p class="locked">Terikat ke email: <b id="export-pdf-dea-email"></b>. Nama dan email ini langsung dari akun Google yang login dan dipakai apa adanya pada watermark PDF.</p>
+      <label class="agree"><input type="checkbox" id="export-pdf-dea-agree"><span>Saya menyatakan nama dan email di atas adalah akun Google saya, dan dokumen ini hanya untuk keperluan evaluasi/profesional. Saya tidak akan menyebarluaskan, mengubah watermark, atau menyalahgunakannya.</span></label>
     </div>
     <div class="err" id="export-pdf-dea-err" role="alert"></div>
     <div class="row">
@@ -1552,6 +1556,7 @@ document.querySelectorAll("[data-cvfilter]").forEach(function(input){
   var formBox = document.getElementById("export-pdf-dea-form");
   var whoBox = document.getElementById("export-pdf-dea-who");
   var nameInput = document.getElementById("export-pdf-dea-name");
+  var emailBox = document.getElementById("export-pdf-dea-email");
   var agree = document.getElementById("export-pdf-dea-agree");
   var errBox = document.getElementById("export-pdf-dea-err");
   var downloadBtn = document.getElementById("export-pdf-dea-download");
@@ -1602,7 +1607,8 @@ document.querySelectorAll("[data-cvfilter]").forEach(function(input){
     formBox.style.display = "";
     whoBox.innerHTML = (s.picture ? '<img src="'+esc(s.picture)+'" alt="" referrerpolicy="no-referrer">' : "")
       + "<span>Login sebagai <b>"+esc(s.name||"")+"</b><br>"+esc(s.email)+"<br>Watermark PDF memakai email ini.</span>";
-    if (!nameInput.value && s.name) nameInput.value = s.name;
+    nameInput.value = s.name || "";
+    if (emailBox) emailBox.textContent = s.email || "";
     downloadBtn.disabled = false;
   }
   function onCredential(resp){
@@ -1615,7 +1621,6 @@ document.querySelectorAll("[data-cvfilter]").forEach(function(input){
       localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
       window.dispatchEvent(new CustomEvent("dea-google-login",{detail:s}));
       refresh();
-      nameInput.focus();
     }catch(e){ showError("Login Google gagal dibaca. Coba login lagi."); }
   }
   function renderGis(tries){
@@ -1636,8 +1641,6 @@ document.querySelectorAll("[data-cvfilter]").forEach(function(input){
     modal.classList.add("open");
     modal.setAttribute("aria-hidden","false");
     refresh();
-    var s = session();
-    if (s) nameInput.focus();
   }
   function closeModal(){
     modal.classList.remove("open");
@@ -1785,9 +1788,9 @@ document.querySelectorAll("[data-cvfilter]").forEach(function(input){
     // Cek ulang saat klik: sesi bisa kedaluwarsa/logout setelah modal dibuka.
     var s = session();
     if (!s){ refresh(); showError("Anda belum login Google. Login dulu untuk mengunduh PDF."); return; }
-    var fullName = nameInput.value.replace(/\s+/g," ").trim();
-    var problem = validateName(fullName, s.name);
-    if (problem){ showError(problem); nameInput.focus(); return; }
+    // Nama terkunci: selalu dari akun Google yang login, bukan dari kolom (anti nama samaran).
+    var fullName = String(s.name || "").replace(/\s+/g," ").trim();
+    if (!fullName){ showError("Nama akun Google tidak terbaca. Login ulang dengan akun Google yang memiliki nama, lalu coba lagi."); return; }
     if (!agree.checked){ showError("Centang pernyataan nama asli dan penggunaan dokumen terlebih dahulu."); return; }
     showError("");
     downloadBtn.disabled = true;
@@ -1795,7 +1798,7 @@ document.querySelectorAll("[data-cvfilter]").forEach(function(input){
     loadJsPdf().then(function(jsPDF){
       var s2 = session();
       if (!s2) throw new Error("Sesi login Google kedaluwarsa. Login lagi untuk mengunduh PDF.");
-      buildPdf(jsPDF, s2, fullName);
+      buildPdf(jsPDF, s2, String(s2.name || fullName).replace(/\s+/g," ").trim());
       closeModal();
     }).catch(function(e){
       showError(e && e.message ? e.message : "Gagal membuat PDF. Coba lagi.");
