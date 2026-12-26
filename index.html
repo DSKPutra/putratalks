@@ -1687,65 +1687,233 @@ document.querySelectorAll("[data-cvfilter]").forEach(function(input){
     var tanggal = now.toLocaleString("id-ID",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit",timeZoneName:"short"});
     var doc = new jsPDF({unit:"pt", format:"a4"});
     var W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
-    var M = 48, y = M;
+    var M = 44, CW = W - M*2, y = M;
+    // Design system: navy gelap, emerald, gold, silver — premium, minimal, terbaca saat dicetak.
+    var NAVY=[11,16,38], NAVY2=[18,27,58], EMERALD=[16,185,129], GREEN=[33,209,56],
+        GOLD=[201,162,39], SILVER=[203,213,225], INK=[31,41,55], MUTED=[100,116,139],
+        PAPER=[248,250,252], CARD=[255,255,255], LINE=[226,232,240], RED=[127,29,29];
     doc.setProperties({
       title: "CV dan Portofolio Dea Saka Kurnia Putra",
       author: "Dea Saka Kurnia Putra",
-      subject: "Diunduh oleh " + fullName + " <" + s.email + "> pada " + tanggal + " dari putratalks.vercel.app",
+      subject: "Diekspor oleh " + fullName + " <" + s.email + "> pada " + tanggal + " dari putratalks.vercel.app",
       keywords: "CV, portofolio, PutraTalks, watermark, " + s.email,
       creator: "PutraTalks Export PDF"
     });
-    function ensure(space){ if (y + space > H - M - 18){ doc.addPage(); y = M; } }
-    function write(text, size, style, color, gap){
-      doc.setFont("helvetica", style || "normal");
-      doc.setFontSize(size || 10.5);
-      doc.setTextColor(color || "#1f2937");
-      var safe = String(text).replace(/\u2197/g,"").replace(/\u2192/g,"->").replace(/\u2713/g,"[v]").replace(/[^\x00-\xFF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026]/g,"");
-      var wrapped = doc.splitTextToSize(safe, W - M*2);
-      wrapped.forEach(function(line){
-        ensure((size||10.5) * 1.45);
-        doc.text(line, M, y);
-        y += (size||10.5) * 1.45;
+    function safe(t){
+      return String(t).replace(/\u2197/g,"").replace(/\u2192/g,"->").replace(/\u2713/g,"[v]")
+        .replace(/[^\x00-\xFF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026]/g,"")
+        .replace(/\s+([,.;:!?])/g,"$1").replace(/ {2,}/g," ").trim();
+    }
+    function pageBg(){
+      doc.setFillColor.apply(doc, PAPER); doc.rect(0, 0, W, H, "F");
+      doc.setFillColor.apply(doc, EMERALD); doc.rect(0, 0, W, 5, "F");
+      doc.setFillColor.apply(doc, GOLD); doc.rect(0, 5, W, 2, "F");
+    }
+    function ensure(space){ if (y + space > H - M - 16){ doc.addPage(); pageBg(); y = M + 6; } }
+    function textLines(text, size, style, width){
+      doc.setFont("helvetica", style || "normal"); doc.setFontSize(size);
+      return doc.splitTextToSize(safe(text), width || CW);
+    }
+    function write(text, size, style, color, gap, x, width){
+      size = size || 10.5;
+      var lines = textLines(text, size, style, width);
+      doc.setTextColor.apply(doc, color || INK);
+      lines.forEach(function(line){
+        ensure(size * 1.5);
+        doc.setFont("helvetica", style || "normal"); doc.setFontSize(size);
+        doc.setTextColor.apply(doc, color || INK);
+        doc.text(line, x == null ? M : x, y);
+        y += size * 1.5;
       });
       y += (gap == null ? 4 : gap);
+      return lines.length;
     }
-    function heading(text){
-      ensure(46); y += 10;
-      doc.setDrawColor(33,209,56); doc.setLineWidth(2.2);
-      doc.line(M, y - 13, M + 34, y - 13);
-      write(text, 16, "bold", "#0b1026", 8);
+    var sectionNo = 0;
+    function heading(title){
+      sectionNo++;
+      ensure(64); y += 14;
+      var num = (sectionNo < 10 ? "0" : "") + sectionNo;
+      doc.setFillColor.apply(doc, NAVY);
+      doc.roundedRect(M, y - 20, CW, 40, 7, 7, "F");
+      doc.setFillColor.apply(doc, GOLD); doc.rect(M, y - 20, 5, 40, "F");
+      doc.setFont("helvetica","bold"); doc.setFontSize(10); doc.setTextColor.apply(doc, GOLD);
+      doc.text(num, M + 16, y + 4);
+      doc.setFontSize(15.5); doc.setTextColor(255,255,255);
+      doc.text(safe(title), M + 44, y + 5);
+      doc.setFillColor.apply(doc, EMERALD); doc.circle(W - M - 20, y, 4, "F");
+      y += 36;
     }
-    // Sampul / identitas
-    doc.setFillColor(11,16,38); doc.rect(0, 0, W, 168, "F");
-    doc.setTextColor("#21D138"); doc.setFont("helvetica","bold"); doc.setFontSize(11);
-    doc.text("PUTRATALKS  •  CV & PORTOFOLIO", M, 52);
-    doc.setTextColor("#ffffff"); doc.setFontSize(27);
-    doc.text("Dea Saka Kurnia Putra, S.Tr.MP", M, 88);
-    doc.setFont("helvetica","normal"); doc.setFontSize(12.5); doc.setTextColor("#cfd8f5");
-    doc.text(doc.splitTextToSize("Cyber Security • Sharia Finance • Artificial Intelligence • Blockchain", W - M*2), M, 114);
-    doc.setFontSize(10.5);
-    doc.text("putratalks.vercel.app  •  github.com/DSKPutra  •  linkedin.com/in/deasakakurniaputra", M, 142);
-    y = 198;
-    write("Dokumen ini diekspor dari web portofolio PutraTalks atas permintaan " + fullName + " (" + s.email + ") pada " + tanggal + ". Setiap halaman ber-watermark nama, email, dan tanggal unduh untuk mencegah penyalahgunaan.", 10, "italic", "#475569", 10);
-    write("Ringkasan: 32 karya live, 62 repository GitHub (52 publik), 107 speakership tercatat, 142 pelatihan & sertifikasi (31 certification, 111 course, termasuk 17 sertifikasi profesional), 24 video YouTube, speaker at 120++ international events on cybersecurity & Web3.", 10.5, "normal", "#1f2937", 8);
+    function subhead(text){
+      ensure(30); y += 8;
+      doc.setFillColor.apply(doc, EMERALD); doc.rect(M, y - 10, 4, 15, "F");
+      write(text, 12, "bold", NAVY, 5, M + 12, CW - 12);
+    }
+    function bullet(text){
+      var lines = textLines(text, 10, "normal", CW - 18);
+      lines.forEach(function(line, i){
+        ensure(16);
+        if (i === 0){ doc.setFillColor.apply(doc, GOLD); doc.circle(M + 4, y - 3.5, 2.4, "F"); }
+        doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor.apply(doc, INK);
+        doc.text(line, M + 16, y);
+        y += 15;
+      });
+      y += 3;
+    }
 
+    // ===== Sampul premium =====
+    pageBg();
+    doc.setFillColor.apply(doc, NAVY); doc.rect(0, 7, W, 196, "F");
+    doc.setFillColor.apply(doc, NAVY2); doc.circle(W - 70, 60, 105, "F");
+    doc.setFillColor.apply(doc, NAVY); doc.circle(W - 70, 60, 78, "F");
+    doc.setDrawColor.apply(doc, GOLD); doc.setLineWidth(1.4); doc.circle(W - 70, 60, 92, "S");
+    doc.setFillColor.apply(doc, EMERALD); doc.rect(M, 46, 46, 4, "F");
+    doc.setFillColor.apply(doc, GOLD); doc.rect(M + 52, 46, 18, 4, "F");
+    doc.setFont("helvetica","bold"); doc.setFontSize(11); doc.setTextColor.apply(doc, GREEN);
+    doc.text("P U T R A T A L K S   •   C V   &   P O R T O F O L I O", M, 72);
+    doc.setTextColor(255,255,255); doc.setFontSize(28);
+    doc.text("Dea Saka Kurnia Putra, S.Tr.MP", M, 110);
+    doc.setFont("helvetica","normal"); doc.setFontSize(12.5); doc.setTextColor.apply(doc, SILVER);
+    doc.text("Keamanan Siber  •  Keuangan Syariah  •  Kecerdasan Buatan  •  Blockchain", M, 136);
+    doc.setFontSize(10.5); doc.setTextColor.apply(doc, GOLD);
+    doc.text("putratalks.vercel.app    github.com/DSKPutra    linkedin.com/in/deasakakurniaputra", M, 162);
+    doc.setFontSize(9.5); doc.setTextColor.apply(doc, SILVER);
+    doc.text("Pembicara pada 120++ acara internasional bidang keamanan siber dan Web3.", M, 182);
+    y = 232;
+
+    // ===== Kotak keterangan pengekspor + pengakuan tanggung jawab hukum =====
+    // Nilai selalu dari sesi Google yang login (s.name/s.email), bukan kolom yang bisa diedit.
+    (function(){
+      var username = String(s.email || "").split("@")[0];
+      var rows = [
+        ["CV ini diekspor oleh:", 11.5, "bold", NAVY],
+        ["Nama akun Google: " + fullName, 10.5, "normal", INK],
+        ["Email: " + s.email, 10.5, "normal", INK],
+        ["Username: " + username, 10.5, "normal", INK],
+        ["Tanggal dan waktu ekspor: " + tanggal, 10.5, "normal", INK],
+        ["Dengan mengekspor dokumen ini, pengekspor mengakui secara sadar dan penuh bahwa apabila terjadi hal-hal yang berkaitan dengan hukum atau sangkut paut yang dapat dituntut oleh Dea Saka Kurnia Putra, maka pengekspor menanggung tanggung jawab tersebut sepenuhnya.", 10.5, "bold", RED],
+        ["Setiap halaman dokumen ini dilengkapi watermark nama, email, dan tanggal unduh pengekspor untuk mencegah penyalahgunaan.", 9.5, "italic", MUTED]
+      ];
+      var pad = 14, innerW = CW - pad*2 - 6, wrapped = [], boxH = pad*2;
+      rows.forEach(function(r){
+        var lines = textLines(r[0], r[1], r[2], innerW);
+        wrapped.push({lines: lines, size: r[1], style: r[2], color: r[3]});
+        boxH += lines.length * r[1] * 1.45 + 3;
+      });
+      ensure(boxH + 14);
+      doc.setFillColor(255,251,235); doc.setDrawColor.apply(doc, GOLD); doc.setLineWidth(1.1);
+      doc.roundedRect(M, y - 12, CW, boxH, 8, 8, "FD");
+      doc.setFillColor.apply(doc, GOLD); doc.rect(M, y - 12, 5, boxH, "F");
+      y += pad - 4;
+      wrapped.forEach(function(r){
+        doc.setFont("helvetica", r.style); doc.setFontSize(r.size); doc.setTextColor.apply(doc, r.color);
+        r.lines.forEach(function(line){ doc.text(line, M + pad + 6, y); y += r.size * 1.45; });
+        y += 3;
+      });
+      y += pad + 4;
+    })();
+
+    // ===== Kartu statistik ringkasan =====
+    write("RINGKASAN DALAM ANGKA", 9.5, "bold", GOLD, 8);
+    (function(){
+      var stats = [
+        ["32", "karya live"], ["142", "pelatihan & sertifikasi"],
+        ["107", "speakership tercatat"], ["120++", "acara internasional"],
+        ["31", "certification diraih"], ["111", "course diselesaikan"],
+        ["17", "sertifikasi profesional"], ["62", "repositori GitHub"]
+      ];
+      var gap = 10, cols = 4, cardW = (CW - gap*(cols-1)) / cols, cardH = 62;
+      for (var r = 0; r < stats.length / cols; r++){
+        ensure(cardH + 12);
+        for (var c = 0; c < cols; c++){
+          var st = stats[r*cols + c], x = M + c*(cardW + gap);
+          doc.setFillColor.apply(doc, (r + c) % 2 ? NAVY : CARD);
+          doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.8);
+          doc.roundedRect(x, y - 14, cardW, cardH, 8, 8, "FD");
+          doc.setFillColor.apply(doc, c % 2 ? GOLD : EMERALD);
+          doc.rect(x + 12, y - 14, 26, 3.5, "F");
+          doc.setFont("helvetica","bold"); doc.setFontSize(21);
+          doc.setTextColor.apply(doc, (r + c) % 2 ? [255,255,255] : NAVY);
+          doc.text(st[0], x + 12, y + 18);
+          doc.setFont("helvetica","normal"); doc.setFontSize(8.6);
+          doc.setTextColor.apply(doc, (r + c) % 2 ? SILVER : MUTED);
+          doc.text(textLines(st[1], 8.6, "normal", cardW - 20), x + 12, y + 33);
+        }
+        y += cardH + 10;
+      }
+    })();
+    write("Dea Saka Kurnia Putra memiliki 32 karya yang telah ter-deploy, 62 repositori GitHub (52 di antaranya publik), 107 speakership yang tercatat secara detail, serta 142 pelatihan dan sertifikasi (31 certification dan 111 course, termasuk 17 sertifikasi profesional). Ia juga telah menerbitkan 24 video YouTube dan menjadi pembicara pada 120++ acara internasional bidang keamanan siber dan Web3.", 10.5, "normal", INK, 6);
+
+    // ===== Chip sertifikasi berwarna =====
+    heading("Sertifikasi Unggulan");
+    (function(){
+      var labels = [];
+      document.querySelectorAll(".credchips .credchip").forEach(function(a){
+        var t = a.textContent.replace(/\s+/g," ").trim();
+        if (t) labels.push(t);
+      });
+      var palette = [[11,16,38],[6,95,70],[146,64,14],[30,58,138],[88,28,135],[157,23,77],[21,94,117],[63,98,18]];
+      var x = M, rowH = 24;
+      ensure(rowH + 8);
+      labels.forEach(function(label, i){
+        doc.setFont("helvetica","bold"); doc.setFontSize(9);
+        var w = doc.getTextWidth(label) + 20;
+        if (x + w > M + CW){ x = M; y += rowH + 7; ensure(rowH + 8); }
+        doc.setFillColor.apply(doc, palette[i % palette.length]);
+        doc.roundedRect(x, y - 13, w, rowH, 12, 12, "F");
+        doc.setTextColor(255,255,255);
+        doc.text(label, x + w/2, y + 2.5, {align:"center"});
+        x += w + 7;
+      });
+      y += rowH + 12;
+      write("Klik chip sertifikasi pada halaman web untuk membuka kredensial resmi atau situs penyedia sertifikasinya.", 9.5, "italic", MUTED, 4);
+    })();
+
+    // ===== Karya live sebagai kartu =====
+    heading("Karya Live");
+    var works = worksLines();
+    if (works.length){
+      works.forEach(function(l){
+        var parts = l.split(" — ");
+        var title = parts[0] || l, cat = parts[1] || "", rest = parts.slice(2).join(" — ");
+        var dot = rest.indexOf(". ");
+        var url = dot > -1 ? rest.slice(0, dot) : rest;
+        var desc = dot > -1 ? rest.slice(dot + 2) : "";
+        var descLines = desc ? textLines(desc, 9.8, "normal", CW - 32) : [];
+        var cardH = 40 + descLines.length * 14 + (url ? 14 : 0);
+        ensure(cardH + 10);
+        doc.setFillColor.apply(doc, CARD); doc.setDrawColor.apply(doc, LINE); doc.setLineWidth(0.8);
+        doc.roundedRect(M, y - 14, CW, cardH, 8, 8, "FD");
+        doc.setFillColor.apply(doc, EMERALD); doc.rect(M, y - 14, 5, cardH, "F");
+        doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.setTextColor.apply(doc, NAVY);
+        doc.text(safe(title), M + 16, y + 2);
+        if (cat){
+          doc.setFont("helvetica","bold"); doc.setFontSize(8.4); doc.setTextColor.apply(doc, GOLD);
+          doc.text(safe(cat).toUpperCase(), W - M - 14, y + 2, {align:"right"});
+        }
+        y += 16;
+        if (url) write(url, 9.3, "bold", EMERALD, 2, M + 16, CW - 32);
+        descLines.forEach(function(line){
+          doc.setFont("helvetica","normal"); doc.setFontSize(9.8); doc.setTextColor.apply(doc, INK);
+          doc.text(line, M + 16, y); y += 14;
+        });
+        y += 14;
+      });
+    } else {
+      cleanText(document.getElementById("karya")).forEach(function(l){ bullet(l); });
+    }
+
+    // ===== Seksi isi dari halaman (data tidak diubah) =====
     var sections = [
-      ["Profil, Pengalaman & Pendidikan", "profil"],
-      ["Sertifikasi", "sertifikasi"],
+      ["Profil, Pengalaman, dan Pendidikan", "profil"],
+      ["Detail Sertifikasi", "sertifikasi"],
       ["Statistik", "statistik"],
-      ["Skills Muse & Muse", "skills-ai"],
-      ["Media & Speakership", "media"],
-      ["GitHub & Achievement", "github"],
-      ["Pelatihan & Sertifikasi Lengkap", "pelatihan"],
+      ["Keahlian Muse dan Muse", "skills-ai"],
+      ["Media dan Speakership", "media"],
+      ["GitHub dan Pencapaian", "github"],
+      ["Pelatihan dan Sertifikasi Lengkap", "pelatihan"],
       ["Speakership Lengkap", "speakership-lengkap"],
       ["Tentang Saya", "tentang"]
     ];
-    // Karya live ditaruh setelah profil agar portofolio menonjol.
-    heading("Karya Live");
-    var works = worksLines();
-    if (works.length) works.forEach(function(l){ write("•  " + l, 10, "normal", "#1f2937", 3); });
-    else cleanText(document.getElementById("karya")).forEach(function(l){ write(l, 10, "normal", "#1f2937", 3); });
-
     sections.forEach(function(pair){
       var el = document.getElementById(pair[1]);
       if (!el) return;
@@ -1753,33 +1921,50 @@ document.querySelectorAll("[data-cvfilter]").forEach(function(input){
       if (lines.length && lines[0].toLowerCase().indexOf(pair[0].split(" ")[0].toLowerCase()) > -1) lines.shift();
       heading(pair[0]);
       lines.forEach(function(l){
-        var isSub = l.length < 72 && /^(Profil|Pendidikan|Publikasi|Pengalaman|Hall of Fame|Detail|Capaian|Statistik|Dashboard|Achievement)/.test(l);
-        write(l, isSub ? 12 : 10, isSub ? "bold" : "normal", isSub ? "#0b1026" : "#1f2937", 3);
+        var isSub = l.length < 72 && /^(Profil|Pendidikan|Publikasi|Pengalaman|Hall of Fame|Detail|Capaian|Statistik|Dashboard|Achievement|Pemberitaan|Social Media|Speakership|Karya|Skills|Keahlian)/.test(l);
+        if (isSub) subhead(l); else bullet(l);
       });
     });
 
-    heading("Kontak & Tautan");
-    ["Web portofolio: https://putratalks.vercel.app/",
-     "GitHub: https://github.com/DSKPutra",
-     "LinkedIn: https://www.linkedin.com/in/deasakakurniaputra/",
-     "MuseSkill.id: https://museskill-id.vercel.app/",
-     "ClaudeSkill.id: https://claudeskill-id.vercel.app/",
-     "© Dea Saka Kurnia Putra. Dilarang menyalin, mendistribusikan, memodifikasi, dan melakukan Reverse Engineering tanpa izin tertulis."
-    ].forEach(function(l){ write(l, 10.5, "normal", "#1f2937", 4); });
+    // ===== Kontak: kartu navy penutup =====
+    heading("Kontak dan Tautan");
+    (function(){
+      var rows = [
+        "Web portofolio: https://putratalks.vercel.app/",
+        "GitHub: https://github.com/DSKPutra",
+        "LinkedIn: https://www.linkedin.com/in/deasakakurniaputra/",
+        "MuseSkill.id: https://museskill-id.vercel.app/",
+        "ClaudeSkill.id: https://claudeskill-id.vercel.app/"
+      ];
+      var boxH = 26 + rows.length * 17 + 30;
+      ensure(boxH + 12);
+      doc.setFillColor.apply(doc, NAVY);
+      doc.roundedRect(M, y - 12, CW, boxH, 9, 9, "F");
+      doc.setFillColor.apply(doc, GOLD); doc.rect(M, y - 12, CW, 4, "F");
+      y += 12;
+      rows.forEach(function(r){
+        doc.setFont("helvetica","normal"); doc.setFontSize(10.5); doc.setTextColor(255,255,255);
+        doc.text(safe(r), M + 18, y); y += 17;
+      });
+      y += 4;
+      doc.setFont("helvetica","italic"); doc.setFontSize(9); doc.setTextColor.apply(doc, SILVER);
+      doc.text(textLines("© Dea Saka Kurnia Putra. Dilarang menyalin, mendistribusikan, memodifikasi, dan melakukan rekayasa balik (reverse engineering) tanpa izin tertulis.", 9, "italic", CW - 36), M + 18, y);
+      y += 34;
+    })();
 
-    // Watermark + footer di SEMUA halaman.
+    // ===== Watermark + footer di semua halaman =====
     var total = doc.getNumberOfPages();
     var wm = fullName + "  •  " + s.email + "  •  " + tanggal;
     for (var p = 1; p <= total; p++){
       doc.setPage(p);
-      try{ doc.setGState(new doc.GState({opacity:0.13})); }catch(e){}
+      try{ doc.setGState(new doc.GState({opacity:0.12})); }catch(e){}
       doc.setFont("helvetica","bold"); doc.setFontSize(17); doc.setTextColor(71,85,105);
       for (var row = -1; row < 7; row++){
         doc.text(wm, W/2, 120 + row*130, {align:"center", angle:32});
       }
       try{ doc.setGState(new doc.GState({opacity:1})); }catch(e){}
-      doc.setFont("helvetica","normal"); doc.setFontSize(7.8); doc.setTextColor(100,116,139);
-      doc.text("Diunduh oleh " + fullName + " <" + s.email + "> • " + tanggal + " • putratalks.vercel.app", M, H - 26);
+      doc.setFont("helvetica","normal"); doc.setFontSize(7.8); doc.setTextColor.apply(doc, MUTED);
+      doc.text("Diekspor oleh " + fullName + " <" + s.email + "> • " + tanggal + " • putratalks.vercel.app", M, H - 26);
       doc.text("Halaman " + p + " dari " + total, W - M, H - 26, {align:"right"});
     }
     doc.save("CV-Portofolio-Dea-Saka-Kurnia-Putra.pdf");
