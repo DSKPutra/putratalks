@@ -325,6 +325,7 @@ a.credchip:hover{background:color-mix(in srgb,var(--chip) 30%,transparent);trans
 #sertifikasi .badge:nth-child(12n+12){--accent:#e879c6;background:linear-gradient(160deg,#33102a,#1d0817)}
 
 .certdetail-title{font-family:Jost,sans-serif;font-weight:400;font-size:22px;margin:0 0 14px}
+.ccgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 18px}.cccard{border:1px solid var(--line);border-top:3px solid var(--cyan);border-radius:var(--radius);padding:20px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.035))}.cccard strong{font-size:52px;line-height:1}.cccard h3{margin:8px 0}.cccard p{color:var(--muted);margin:0}.ccfilters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}@media(max-width:640px){.ccgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -339,7 +340,7 @@ a.credchip:hover{background:color-mix(in srgb,var(--chip) 30%,transparent);trans
       <span>PutraTalks<small>Dea Saka Kurnia Putra</small></span>
     </a>
     <nav class="navlinks" aria-label="Navigasi utama">
-      <a href="#sertifikasi">Sertifikasi</a><a href="#statistik">Statistik</a><a href="#karya">Karya Live</a><a href="#skills-ai">Skills Muse &amp; Muse</a><a href="#media">Media &amp; Speakership</a><a href="#youtube">YouTube</a><a href="#github">GitHub</a><a href="#speakership-lengkap">Speakership Lengkap</a><a href="#profil">Profil &amp; CV</a><a href="#tentang">Tentang</a>
+      <a href="#sertifikasi">Sertifikasi</a><a href="#pelatihan">Courses &amp; Certifications</a><a href="#statistik">Statistik</a><a href="#karya">Karya Live</a><a href="#skills-ai">Skills Muse &amp; Muse</a><a href="#media">Media &amp; Speakership</a><a href="#youtube">YouTube</a><a href="#github">GitHub</a><a href="#speakership-lengkap">Speakership Lengkap</a><a href="#profil">Profil &amp; CV</a><a href="#tentang">Tentang</a>
     </nav>
   </div>
 </header>
@@ -992,9 +993,18 @@ a.credchip:hover{background:color-mix(in srgb,var(--chip) 30%,transparent);trans
   <section id="pelatihan">
     <div class="wrap">
       <div class="sectionhead"><div>
-        <h2>Pelatihan &amp; Sertifikasi <span class="grad">Lengkap</span></h2>
-        <p class="sub">142 pelatihan dan sertifikasi tercatat di CV (2021–2025): 31 certification dan 111 course, dari ICTTF, CertiProf, SkillFront, HubSpot Academy, Google, IBM, LinkedIn, dan lainnya.</p>
+        <h2>Courses Attended &amp; <span class="grad">Certifications Achieved</span></h2>
+        <p class="sub">142 pelatihan dan sertifikasi tercatat di CV (2021–2025), dari ICTTF, CertiProf, SkillFront, HubSpot Academy, Google, IBM, LinkedIn, dan lainnya. Keduanya dibedakan dengan jelas di bawah ini.</p>
       </div></div>
+      <div class="ccgrid">
+        <article class="cccard" id="courses-attended"><strong>111</strong><h3>Courses Attended</h3><p>Pelatihan/course yang diikuti dan diselesaikan untuk membangun kompetensi. Sebagian course berujung pada sertifikasi, sebagian lainnya selesai sebagai pelatihan.</p></article>
+        <article class="cccard" id="certifications-achieved"><strong>31</strong><h3>Certifications Achieved</h3><p>Sertifikasi yang diraih. Setiap sertifikasi pasti melalui course/pelatihan terlebih dahulu, lalu ujian atau penilaian resmi dari penyelenggaranya. Credential bergelarnya dapat dibuka dari <a href="#sertifikasi">Hall of Fame Sertifikasi</a> di atas.</p></article>
+      </div>
+      <div class="ccfilters" role="group" aria-label="Filter courses dan certifications">
+        <button class="filter" type="button" data-cctype="" aria-pressed="true">Semua · 142</button>
+        <button class="filter" type="button" data-cctype="course" aria-pressed="false">Courses Attended · 111</button>
+        <button class="filter" type="button" data-cctype="certification" aria-pressed="false">Certifications Achieved · 31</button>
+      </div>
       <input class="cvsearch" type="search" placeholder="Cari pelatihan: nama, penyelenggara, tipe…" aria-label="Cari pelatihan dan sertifikasi" data-cvfilter="pelatihan">
       <details class="cvgroup"><summary>2025 · 3 pelatihan &amp; sertifikasi</summary><div class="cvlist"><div class="cvrow" data-search="certified ransomware protection officer (crpo) icttf certification"><div><b>Certified Ransomware Protection Officer (CRPO)</b><small>ICTTF</small></div><span>Certification</span></div>
 <div class="cvrow" data-search="certified sme cyber security officer (cscso) icttf certification"><div><b>Certified SME Cyber Security Officer (CSCSO)</b><small>ICTTF</small></div><span>Certification</span></div>
@@ -1409,18 +1419,19 @@ document.getElementById("year").textContent=new Date().getFullYear();
 document.querySelectorAll("[data-cvfilter]").forEach(function(input){
   var sec=document.getElementById(input.dataset.cvfilter);
   input.addEventListener("input",function(){
-    var q=input.value.trim().toLowerCase();
+    var q=input.value.trim().toLowerCase(),t=sec.dataset.cctype||"";
     sec.querySelectorAll(".cvgroup").forEach(function(g){
       var visible=0;
       g.querySelectorAll(".cvrow").forEach(function(r){
-        var show=!q||r.dataset.search.indexOf(q)>-1;
+        var show=(!q||r.dataset.search.indexOf(q)>-1)&&(!t||r.dataset.search.endsWith(" "+t));
         r.style.display=show?"":"none"; if(show)visible++;
       });
       g.style.display=visible?"":"none";
-      if(q&&visible)g.open=true;
+      if((q||t)&&visible)g.open=true;
     });
   });
 });
+document.querySelectorAll("[data-cctype]").forEach(function(b){b.addEventListener("click",function(){var sec=document.getElementById("pelatihan");sec.dataset.cctype=b.dataset.cctype;document.querySelectorAll("[data-cctype]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});sec.querySelector("[data-cvfilter]").dispatchEvent(new Event("input"))})});
 </script>
 
 <!-- GOOGLE-LOGIN-DEA: Login Google (Google Identity Services). Sesi lokal client-side saja di localStorage; BUKAN verifikasi server. Isi GOOGLE_CLIENT_ID di bawah untuk mengaktifkan. -->
